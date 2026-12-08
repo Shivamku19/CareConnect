@@ -181,10 +181,13 @@ export function AppointmentCard({
     formData.append("appointmentId", appointment.id);
     const res = await submitTokenRequest(formData);
     if (res?.success) {
-      router.push(
-        `/video-call?sessionId=${res.videoSessionId}&token=${res.token}&appointmentId=${appointment.id}`
-      );
-    } else if (res?.error) {
+      const params = new URLSearchParams({
+        sessionId: res.videoSessionId,
+        token: res.token,
+        appointmentId: appointment.id,
+      });
+      router.push(`/video-call?${params.toString()}`);
+    } else {
       setAction(null);
     }
   };

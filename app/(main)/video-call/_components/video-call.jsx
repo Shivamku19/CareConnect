@@ -1,162 +1,213 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useEffect, useCallback } from "react";
 import Script from "next/script";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Loader2, User, Video, VideoOff, Mic, MicOff, PhoneOff } from "lucide-react";
 
-const VideoCall = ({ sessionId, token }) => {
+const VideoCall = ({ sessionId, token, returnPath = "/appointments" }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [scriptLoaded, setScriptLoaded] = useState(false);
   const [isConnected, setIsConnected] = useState(false);
+  const [hasRemoteStream, setHasRemoteStream] = useState(false);
   const [isVideoEnabled, setIsVideoEnabled] = useState(true);
   const [isAudioEnabled, setIsAudioEnabled] = useState(true);
   const [isPublisherReady, setIsPublisherReady] = useState(false);
 
   const sessionRef = useRef(null);
   const publisherRef = useRef(null);
+  const publisherContainerRef = useRef(null);
+  const subscriberContainerRef = useRef(null);
+  const initializedRef = useRef(false);
 
   const router = useRouter();
-
   const appId = process.env.NEXT_PUBLIC_VONAGE_APPLICATION_ID;
 
-  const initializeSession = () => {
-    if (!appId || !sessionId || !token) {
-      toast.error("Missing required video call parameters");
-      router.push("/appointments");
-      return;
+  const cleanupSession = useCallback(() => {
+    if (publisherRef.current) {
+      try {
+        publisherRef.current.destroy();
+      } catch {
+        // Ignore cleanup errors if publisher was already destroyed
+      }
+      publisherRef.current = null;
     }
 
-    try {
-      sessionRef.current = window.OT.initSession(appId, sessionId);
+    if (sessionRef.current) {
+      try {
+        sessionRef.current.off();
+        sessionRef.current.disconnect();
+      } catch {
+        // Ignore cleanup errors if session was already disconnected
+      }
+      sessionRef.current = null;
+    }
 
-      sessionRef.current.on("streamCreated", (event) => {
-        sessionRef.current.subscribe(
-          event.stream,
-          "subscriber",
-          {
-            insertMode: "append",
-            width: "100%",
-            height: "100%",
-          },
-          (error) => {
-            if (error) {
-              toast.error("Error connecting to other participant's stream");
-            }
-          },
-        );
-      });
+    initializedRef.current = false;
+  }, []);
 
-      // Initialize publisher before connecting to avoid race conditions
-      publisherRef.current = window.OT.initPublisher(
-        "publisher",
-        {
-          insertMode: "replace",
-          width: "100%",
-          height: "100%",
-          publishAudio: isAudioEnabled,
-          publishVideo: isVideoEnabled,
-        },
-        (error) => {
-          if (error) {
-            console.error("Publisher error:", error);
-            toast.error("Error initializing your camera and microphone");
-          } else {
-            console.log("Publisher initialized successfully");
-            setIsPublisherReady(true);
+  useEffect(() => {
+    if (!scriptLoaded || !appId || !sessionId || !token) return;
+    if (!window.OT || initializedRef.current) return;
+    if (!publisherContainerRef.current || !subscriberContainerRef.current) return;
+
+    initializedRef.current = true;
+    let isCancelled = false;
+
+    const startSession = async () => {
+      try {
+        const session = window.OT.initSession(appId, sessionId);
+        sessionRef.current = session;
+
+        session.on("streamCreated", (event) => {
+          if (isCancelled || !subscriberContainerRef.current) return;
+
+          session.subscribe(
+            event.stream,
+            subscriberContainerRef.current,
+            {
+              insertMode: "append",
+              width: "100%",
+              height: "100%",
+            },
+            (error) => {
+              if (error) {
+                console.error("Subscriber error:", error);
+                toast.error("Error connecting to other participant's stream");
+              } else if (!isCancelled) {
+                setHasRemoteStream(true);
+              }
+            },
+          );
+        });
+
+        session.on("streamDestroyed", () => {
+          if (!isCancelled) {
+            setHasRemoteStream(false);
           }
-        },
-      );
+        });
 
-      sessionRef.current.on("sessionDisconnected", () => {
-        setIsConnected(false);
-      });
+        session.on("sessionDisconnected", () => {
+          if (!isCancelled) {
+            setIsConnected(false);
+            setHasRemoteStream(false);
+          }
+        });
 
-      sessionRef.current.connect(token, (error) => {
-        if (error) {
-          toast.error("Error connecting to video session");
-        } else {
+        const publisherReadyPromise = new Promise((resolve) => {
+          const publisher = window.OT.initPublisher(
+            publisherContainerRef.current,
+            {
+              insertMode: "append",
+              width: "100%",
+              height: "100%",
+              publishAudio: true,
+              publishVideo: true,
+            },
+            (error) => {
+              if (isCancelled) {
+                try {
+                  publisher.destroy();
+                } catch {}
+                resolve(null);
+                return;
+              }
+
+              if (error) {
+                console.error("Publisher error:", error);
+                toast.error(
+                  "Could not access camera/microphone. Check browser permissions.",
+                );
+                try {
+                  publisher.destroy();
+                } catch {}
+                publisherRef.current = null;
+                setIsPublisherReady(false);
+                resolve(null);
+              } else {
+                publisherRef.current = publisher;
+                setIsPublisherReady(true);
+                resolve(publisher);
+              }
+            },
+          );
+        });
+
+        session.connect(token, async (error) => {
+          if (isCancelled) return;
+
+          if (error) {
+            console.error("Session connect error:", error);
+            toast.error(error.message || "Error connecting to video session");
+            setIsConnected(false);
+            setIsLoading(false);
+            return;
+          }
+
           setIsConnected(true);
           setIsLoading(false);
-          
-          if (publisherRef.current) {
-            sessionRef.current.publish(publisherRef.current, (error) => {
-              if (error) {
-                console.error("Error publishing stream:", error);
-                // Only show publish error if it's not a camera error to avoid duplicate toasts
-                if (error.name !== "OT_USER_MEDIA_ACCESS_DENIED") {
-                  toast.error("Error publishing your stream");
-                }
-              } else {
-                console.log("Stream published successfully");
+
+          const readyPublisher = await publisherReadyPromise;
+          if (isCancelled || !readyPublisher || !sessionRef.current) return;
+
+          sessionRef.current.publish(readyPublisher, (publishError) => {
+            if (publishError) {
+              console.error("Error publishing stream:", publishError);
+              if (publishError.name !== "OT_USER_MEDIA_ACCESS_DENIED") {
+                toast.error("Error publishing your stream");
               }
-            });
-          }
-        }
-      });
-    } catch (error) {
-      toast.error("Failed to initialize video call");
-      setIsLoading(false);
-    }
-  };
+            }
+          });
+        });
+      } catch (error) {
+        console.error("Failed to initialize video call:", error);
+        toast.error("Failed to initialize video call");
+        queueMicrotask(() => {
+          if (!isCancelled) setIsLoading(false);
+        });
+        cleanupSession();
+      }
+    };
+
+    startSession();
+
+    return () => {
+      isCancelled = true;
+      cleanupSession();
+    };
+  }, [scriptLoaded, appId, sessionId, token, cleanupSession]);
 
   const handleScriptLoad = () => {
-    setScriptLoaded(true);
-
     if (!window.OT) {
       toast.error("Failed to load Vonage Video API");
       setIsLoading(false);
       return;
     }
-
-    // Give React time to render the 'publisher' and 'subscriber' divs to the DOM
-    setTimeout(() => {
-      initializeSession();
-    }, 100);
+    setScriptLoaded(true);
   };
 
   const toggleVideo = () => {
     if (publisherRef.current) {
-      publisherRef.current.publishVideo(!isVideoEnabled);
-      setIsVideoEnabled((prev) => !prev);
+      const next = !isVideoEnabled;
+      publisherRef.current.publishVideo(next);
+      setIsVideoEnabled(next);
     }
   };
 
   const toggleAudio = () => {
     if (publisherRef.current) {
-      publisherRef.current.publishAudio(!isAudioEnabled);
-      setIsAudioEnabled((prev) => !prev);
+      const next = !isAudioEnabled;
+      publisherRef.current.publishAudio(next);
+      setIsAudioEnabled(next);
     }
   };
 
   const endCall = () => {
-    if (publisherRef.current) {
-      publisherRef.current.destroy();
-      publisherRef.current = null;
-    }
-
-    if (sessionRef.current) {
-      sessionRef.current.disconnect();
-      sessionRef.current = null;
-    }
-
-    router.push("/appointments");
+    cleanupSession();
+    router.push(returnPath);
   };
-
-  // Cleanup when component unmounts
-  useEffect(() => {
-    return () => {
-      if (publisherRef.current) {
-        publisherRef.current.destroy();
-      }
-
-      if (sessionRef.current) {
-        sessionRef.current.disconnect();
-      }
-    };
-  }, []);
 
   if (!sessionId || !token || !appId) {
     return (
@@ -170,7 +221,7 @@ const VideoCall = ({ sessionId, token }) => {
         </p>
 
         <Button
-          onClick={() => router.push("/appointments")}
+          onClick={() => router.push(returnPath)}
           className="bg-teal-600 hover:bg-teal-700"
         >
           Back to Appointments
@@ -183,7 +234,8 @@ const VideoCall = ({ sessionId, token }) => {
     <>
       <Script
         src="https://unpkg.com/@vonage/client-sdk-video@latest/dist/js/opentok.js"
-        onLoad={handleScriptLoad}
+        strategy="afterInteractive"
+        onReady={handleScriptLoad}
         onError={() => {
           toast.error("Failed to load video call script");
           setIsLoading(false);
@@ -205,111 +257,121 @@ const VideoCall = ({ sessionId, token }) => {
           </p>
         </div>
 
-        {isLoading && !scriptLoaded ? (
-          <div className="flex flex-col items-center justify-center py-12">
+        {isLoading && !scriptLoaded && (
+          <div className="flex flex-col items-center justify-center py-8">
             <Loader2 className="h-12 w-12 text-teal-400 animate-spin mb-4" />
             <p className="text-white text-lg">
               Loading video call components...
             </p>
           </div>
-        ) : (
-          <div className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Local Video */}
-              <div className="border border-teal-900/20 rounded-lg overflow-hidden">
-                <div className="bg-teal-900/10 px-3 py-2 text-teal-400 text-sm font-medium">
-                  You
-                </div>
+        )}
 
+        <div className={isLoading && !scriptLoaded ? "hidden" : "space-y-6"}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Local Video */}
+            <div className="border border-teal-900/20 rounded-lg overflow-hidden">
+              <div className="bg-teal-900/10 px-3 py-2 text-teal-400 text-sm font-medium">
+                You
+              </div>
+
+              <div className="relative w-full h-[300px] md:h-[400px] bg-muted/30">
+                {/* Keep container empty so React and OpenTok never mutate the same nodes */}
                 <div
-                  className="w-full h-[300px] md:h-[400px] bg-muted/30"
+                  ref={publisherContainerRef}
                   id="publisher"
-                >
-                  {!scriptLoaded && (
-                    <div className="flex items-center justify-center h-full">
-                      <div className="bg-muted/20 rounded-full p-8">
-                        <User className="h-12 w-12 text-teal-400" />
-                      </div>
+                  className="w-full h-full"
+                />
+                {!isPublisherReady && (
+                  <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                    <div className="bg-muted/20 rounded-full p-8">
+                      <User className="h-12 w-12 text-teal-400" />
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Remote Video */}
+            <div className="border border-teal-900/20 rounded-lg overflow-hidden">
+              <div className="bg-teal-900/10 px-3 py-2 text-teal-400 text-sm font-medium">
+                Other Participant
               </div>
 
-              {/* Remote Video */}
-              <div className="border border-teal-900/20 rounded-lg overflow-hidden">
-                <div className="bg-teal-900/10 px-3 py-2 text-teal-400 text-sm font-medium">
-                  Other Participant
-                </div>
-
+              <div className="relative w-full h-[300px] md:h-[400px] bg-muted/30">
+                {/* Keep container empty so React and OpenTok never mutate the same nodes */}
                 <div
-                  id="subscriber" // Vonage will inject other participant's video here
-                  className="w-full h-[300px] md:h-[400px] bg-muted/30"
-                >
-                  {/* Placeholder when not connected or script not loaded */}
-                  {(!isConnected || !scriptLoaded) && (
-                    <div className="flex items-center justify-center h-full">
-                      <div className="bg-muted/20 rounded-full p-8">
-                        <User className="h-12 w-12 text-teal-400" />
-                      </div>
+                  ref={subscriberContainerRef}
+                  id="subscriber"
+                  className="w-full h-full"
+                />
+                {!hasRemoteStream && (
+                  <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2">
+                    <div className="bg-muted/20 rounded-full p-8">
+                      <User className="h-12 w-12 text-teal-400" />
                     </div>
-                  )}
-                </div>
+                    <p className="text-sm text-muted-foreground">
+                      {isConnected
+                        ? "Waiting for other participant to join..."
+                        : "Connecting..."}
+                    </p>
+                  </div>
+                )}
               </div>
-            </div>
-
-            {/* Video call control buttons */}
-            <div className="flex justify-center space-x-4">
-              <Button
-                variant="outline"
-                size="lg"
-                onClick={toggleVideo}
-                className={`rounded-full p-4 h-14 w-14 ${
-                  isVideoEnabled
-                    ? "border-teal-900/30"
-                    : "bg-red-900/20 border-red-900/30 text-red-400"
-                }`}
-                disabled={!isPublisherReady} // Disable if publisher not ready
-              >
-                {isVideoEnabled ? <Video /> : <VideoOff />}
-              </Button>
-
-              <Button
-                variant="outline"
-                size="lg"
-                onClick={toggleAudio}
-                className={`rounded-full p-4 h-14 w-14 ${
-                  isAudioEnabled
-                    ? "border-teal-900/30"
-                    : "bg-red-900/20 border-red-900/30 text-red-400"
-                }`}
-                disabled={!isPublisherReady} // Disable if publisher not ready
-              >
-                {isAudioEnabled ? <Mic /> : <MicOff />}
-              </Button>
-
-              <Button
-                variant="destructive"
-                size="lg"
-                onClick={endCall}
-                className="rounded-full p-4 h-14 w-14 bg-red-600 hover:bg-red-700"
-              >
-                <PhoneOff />
-              </Button>
-            </div>
-
-            <div className="text-center">
-              <p className="text-muted-foreground text-sm">
-                {isVideoEnabled ? "Camera on" : "Camera off"} •{" "}
-                {isAudioEnabled ? "Microphone on" : "Microphone off"}
-              </p>
-
-              <p className="text-muted-foreground text-sm mt-1">
-                When you&apos;re finished with your consultation, click the red
-                button to end the call
-              </p>
             </div>
           </div>
-        )}
+
+          {/* Video call control buttons */}
+          <div className="flex justify-center space-x-4">
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={toggleVideo}
+              className={`rounded-full p-4 h-14 w-14 ${
+                isVideoEnabled
+                  ? "border-teal-900/30"
+                  : "bg-red-900/20 border-red-900/30 text-red-400"
+              }`}
+              disabled={!isPublisherReady}
+            >
+              {isVideoEnabled ? <Video /> : <VideoOff />}
+            </Button>
+
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={toggleAudio}
+              className={`rounded-full p-4 h-14 w-14 ${
+                isAudioEnabled
+                  ? "border-teal-900/30"
+                  : "bg-red-900/20 border-red-900/30 text-red-400"
+              }`}
+              disabled={!isPublisherReady}
+            >
+              {isAudioEnabled ? <Mic /> : <MicOff />}
+            </Button>
+
+            <Button
+              variant="destructive"
+              size="lg"
+              onClick={endCall}
+              className="rounded-full p-4 h-14 w-14 bg-red-600 hover:bg-red-700"
+            >
+              <PhoneOff />
+            </Button>
+          </div>
+
+          <div className="text-center">
+            <p className="text-muted-foreground text-sm">
+              {isVideoEnabled ? "Camera on" : "Camera off"} •{" "}
+              {isAudioEnabled ? "Microphone on" : "Microphone off"}
+            </p>
+
+            <p className="text-muted-foreground text-sm mt-1">
+              When you&apos;re finished with your consultation, click the red
+              button to end the call
+            </p>
+          </div>
+        </div>
       </div>
     </>
   );

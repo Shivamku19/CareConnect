@@ -8,17 +8,26 @@ import { addDays, endOfDay, format, isBefore, addMinutes } from "date-fns";
 import { Vonage } from "@vonage/server-sdk";
 import { Auth } from "@vonage/auth";
 
-// Initialize Vonage Video API client
-const credentials = new Auth({
-  applicationId: process.env.NEXT_PUBLIC_VONAGE_APPLICATION_ID,
-  privateKey: process.env.VONAGE_PRIVATE_KEY,
-});
-const options = {};
-const vonage = new Vonage(credentials, options);
+function getVonageClient() {
+  const applicationId = process.env.NEXT_PUBLIC_VONAGE_APPLICATION_ID;
+  const rawPrivateKey = process.env.VONAGE_PRIVATE_KEY;
+
+  if (!applicationId || !rawPrivateKey) {
+    throw new Error("Vonage credentials are not configured");
+  }
+
+  const privateKey = rawPrivateKey.includes("BEGIN PRIVATE KEY")
+    ? rawPrivateKey.replace(/\\n/g, "\n")
+    : rawPrivateKey;
+
+  const credentials = new Auth({ applicationId, privateKey });
+  return new Vonage(credentials, {});
+}
 
 async function createVideoSession() {
   try {
-    const session = await vonage.video.createSession({ mediaMode: 'routed' });
+    const vonage = getVonageClient();
+    const session = await vonage.video.createSession({ mediaMode: "routed" });
     return session.sessionId;
   } catch (error) {
     console.error("Failed to create video session:", error);
@@ -347,13 +356,16 @@ export async function generateVideoToken(formData) {
       );
     }
 
-    const appointmentEndTime = new Date(
-      appointment.endTime
+    const appointmentEndTime = new Date(appointment.endTime);
+    const nowSeconds = Math.floor(Date.now() / 1000);
+    const expirationTime = Math.max(
+      Math.floor(appointmentEndTime.getTime() / 1000) + 60 * 60,
+      nowSeconds + 60 * 60 // Ensure token is always valid for at least 1 hour
     );
 
-    const expirationTime =
-      Math.floor(appointmentEndTime.getTime() / 1000) +
-      60 * 60; // 1 hour after end time
+    // Ensure the appointment has a Vonage session ID (create one if missing)
+    const videoSessionId =
+      appointment.videoSessionId || (await createVideoSession());
 
     // Use user's name and role as connection data
     const connectionData = JSON.stringify({
@@ -362,27 +374,26 @@ export async function generateVideoToken(formData) {
       userId: user.id,
     });
 
-    const token = vonage.video.generateClientToken(
-      appointment.videoSessionId,
-      {
-        role: "publisher",
-        expireTime: expirationTime,
-        data: connectionData,
-      }
-    );
+    const vonage = getVonageClient();
+    const token = vonage.video.generateClientToken(videoSessionId, {
+      role: "publisher",
+      expireTime: expirationTime,
+      data: connectionData,
+    });
 
     await db.appointment.update({
       where: {
         id: appointmentId,
       },
       data: {
+        videoSessionId,
         videoSessionToken: token,
       },
     });
 
     return {
       success: true,
-      videoSessionId: appointment.videoSessionId,
+      videoSessionId,
       token: token,
     };
   } catch (error) {
