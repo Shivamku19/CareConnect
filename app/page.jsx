@@ -45,16 +45,6 @@ export default function Home() {
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                 </Link>
-
-                <Link href="/doctor">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="border-teal-700/30 hover:bg-muted/80"
-                  >
-                    Find Doctors
-                  </Button>
-                </Link>
               </div>
             </div>
 

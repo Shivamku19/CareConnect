@@ -48,6 +48,9 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
   // Custom hook for approve payout server action
   const { loading, fn: submitApproval } = useFetch(approvePayout);
 
+  const hasSufficientCredits = (payout) =>
+    (payout?.doctor?.credits ?? 0) >= (payout?.credits ?? 0);
+
   // Handle view details
   const handleViewDetails = (payout) => {
     setSelectedPayout(payout);
@@ -73,6 +76,8 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
       setSelectedPayout(null);
       toast.success("Payout approved successfully!");
       router.refresh();
+    } else if (res?.error) {
+      toast.error(res.error);
     }
   };
 
@@ -193,12 +198,23 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                           </div>
 
                           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2.5 self-end lg:self-center">
-                            <Badge
-                              variant="outline"
-                              className="bg-amber-900/20 border-amber-900/30 text-amber-400 text-xs px-2.5 py-0.5"
-                            >
-                              Pending
-                            </Badge>
+                            <div className="flex items-center gap-2">
+                              <Badge
+                                variant="outline"
+                                className="bg-amber-900/20 border-amber-900/30 text-amber-400 text-xs px-2.5 py-0.5"
+                              >
+                                Pending
+                              </Badge>
+                              {!hasSufficientCredits(payout) && (
+                                <Badge
+                                  variant="outline"
+                                  className="bg-red-900/20 border-red-900/30 text-red-400 text-xs px-2.5 py-0.5"
+                                >
+                                  Insufficient Credits ({payout.doctor?.credits ?? 0}/
+                                  {payout.credits})
+                                </Badge>
+                              )}
+                            </div>
                             <div className="flex gap-2">
                               <Button
                                 variant="outline"
@@ -419,7 +435,7 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
               </div>
 
               {/* Warning if insufficient credits */}
-              {(selectedPayout.doctor?.credits ?? 0) < selectedPayout.credits && (
+              {!hasSufficientCredits(selectedPayout) && (
                 <Alert variant="destructive">
                   <AlertCircle className="h-4 w-4" />
                   <AlertDescription>
@@ -442,9 +458,7 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
               </Button>
               <Button
                 onClick={() => handleApprovePayout(selectedPayout)}
-                disabled={
-                  (selectedPayout.doctor?.credits ?? 0) < selectedPayout.credits
-                }
+                disabled={!hasSufficientCredits(selectedPayout)}
                 className="bg-teal-600 hover:bg-teal-700 text-white"
               >
                 <Check className="h-4 w-4 mr-1.5" />
@@ -469,20 +483,32 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
             </DialogHeader>
 
             <div className="space-y-4 py-3">
-              <Alert className="border-teal-900/30 bg-teal-950/20">
-                <AlertCircle className="h-4 w-4 text-teal-400" />
-                <AlertDescription className="text-xs text-muted-foreground">
-                  Confirming this payout will:
-                  <ul className="mt-1.5 space-y-1 list-disc pl-4 text-white">
-                    <li>
-                      Deduct {selectedPayout.credits} credits from Dr.{" "}
-                      {selectedPayout.doctor?.name || "Doctor"}&apos;s account
-                    </li>
-                    <li>Mark the payout request as PROCESSED</li>
-                    <li>Update doctor earnings and payout history</li>
-                  </ul>
-                </AlertDescription>
-              </Alert>
+              {!hasSufficientCredits(selectedPayout) ? (
+                <Alert variant="destructive">
+                  <AlertCircle className="h-4 w-4" />
+                  <AlertDescription className="text-xs">
+                    Doctor currently has only{" "}
+                    {selectedPayout.doctor?.credits ?? 0} credits, but this
+                    payout requires {selectedPayout.credits} credits. The payout
+                    cannot be approved until the doctor has sufficient credits.
+                  </AlertDescription>
+                </Alert>
+              ) : (
+                <Alert className="border-teal-900/30 bg-teal-950/20">
+                  <AlertCircle className="h-4 w-4 text-teal-400" />
+                  <AlertDescription className="text-xs text-muted-foreground">
+                    Confirming this payout will:
+                    <ul className="mt-1.5 space-y-1 list-disc pl-4 text-white">
+                      <li>
+                        Deduct {selectedPayout.credits} credits from Dr.{" "}
+                        {selectedPayout.doctor?.name || "Doctor"}&apos;s account
+                      </li>
+                      <li>Mark the payout request as PROCESSED</li>
+                      <li>Update doctor earnings and payout history</li>
+                    </ul>
+                  </AlertDescription>
+                </Alert>
+              )}
 
               <div className="bg-muted/20 p-4 rounded-lg border border-teal-900/20 space-y-2 text-sm">
                 <div className="flex justify-between">
@@ -519,7 +545,7 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
               </Button>
               <Button
                 onClick={confirmApproval}
-                disabled={loading}
+                disabled={loading || !hasSufficientCredits(selectedPayout)}
                 className="bg-teal-600 hover:bg-teal-700 text-white"
               >
                 {loading ? (

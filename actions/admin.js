@@ -193,27 +193,27 @@ export async function getProcessedPayouts() {
 }
 
 export async function approvePayout(formData) {
-  const { userId } = await auth();
-  if (!userId) {
-    throw new Error("Unauthorized");
-  }
-
-  const adminUser = await db.user.findUnique({
-    where: {
-      clerkUserId: userId,
-    },
-  });
-
-  if (adminUser?.role !== "ADMIN") {
-    throw new Error("Unauthorized: Admin access required");
-  }
-
-  const payoutId = formData.get("payoutId");
-  if (!payoutId) {
-    throw new Error("Payout ID is required");
-  }
-
   try {
+    const { userId } = await auth();
+    if (!userId) {
+      return { success: false, error: "Unauthorized" };
+    }
+
+    const adminUser = await db.user.findUnique({
+      where: {
+        clerkUserId: userId,
+      },
+    });
+
+    if (adminUser?.role !== "ADMIN") {
+      return { success: false, error: "Unauthorized: Admin access required" };
+    }
+
+    const payoutId = formData.get("payoutId");
+    if (!payoutId) {
+      return { success: false, error: "Payout ID is required" };
+    }
+
     const payout = await db.payout.findUnique({
       where: {
         id: payoutId,
@@ -224,27 +224,51 @@ export async function approvePayout(formData) {
     });
 
     if (!payout) {
-      throw new Error("Payout request not found");
+      return { success: false, error: "Payout request not found" };
     }
 
     if (payout.status === "PROCESSED") {
-      throw new Error("Payout has already been processed");
+      return { success: false, error: "Payout has already been processed" };
     }
 
     if (!payout.doctor) {
-      throw new Error("Doctor not found for this payout");
+      return { success: false, error: "Doctor not found for this payout" };
+    }
+
+    if (payout.credits <= 0) {
+      return { success: false, error: "Invalid payout credit amount" };
     }
 
     if (payout.doctor.credits < payout.credits) {
-      throw new Error(
-        `Doctor currently has ${payout.doctor.credits} credits, but this payout requires ${payout.credits} credits`
-      );
+      return {
+        success: false,
+        error: `Doctor currently has ${payout.doctor.credits} credits, but this payout requires ${payout.credits} credits`,
+      };
     }
 
     const updatedPayout = await db.$transaction(async (tx) => {
-      // 1. Deduct credits from doctor
-      await tx.user.update({
-        where: { id: payout.doctorId },
+      // 1. Atomically mark payout as PROCESSED if it is still PROCESSING
+      const claimed = await tx.payout.updateMany({
+        where: { id: payoutId, status: "PROCESSING" },
+        data: {
+          status: "PROCESSED",
+          processedAt: new Date(),
+          processedBy: adminUser.name || adminUser.email || adminUser.id,
+        },
+      });
+
+      if (claimed.count === 0) {
+        throw new Error("Payout has already been processed");
+      }
+
+      // 2. Atomically deduct credits only if doctor still has enough credits
+      const deducted = await tx.user.updateMany({
+        where: {
+          id: payout.doctorId,
+          credits: {
+            gte: payout.credits,
+          },
+        },
         data: {
           credits: {
             decrement: payout.credits,
@@ -252,7 +276,13 @@ export async function approvePayout(formData) {
         },
       });
 
-      // 2. Record credit transaction for audit trail
+      if (deducted.count === 0) {
+        throw new Error(
+          `Doctor currently has insufficient credits for this ${payout.credits}-credit payout`
+        );
+      }
+
+      // 3. Record credit transaction for audit trail
       await tx.creditTransaction.create({
         data: {
           userId: payout.doctorId,
@@ -261,17 +291,9 @@ export async function approvePayout(formData) {
         },
       });
 
-      // 3. Update payout status to PROCESSED
-      const res = await tx.payout.update({
+      return tx.payout.findUnique({
         where: { id: payoutId },
-        data: {
-          status: "PROCESSED",
-          processedAt: new Date(),
-          processedBy: adminUser.name || adminUser.email || adminUser.id,
-        },
       });
-
-      return res;
     });
 
     revalidatePath("/admin");
@@ -279,6 +301,9 @@ export async function approvePayout(formData) {
     return { success: true, payout: updatedPayout };
   } catch (error) {
     console.error("Failed to approve payout:", error);
-    throw new Error(`Failed to approve payout: ${error.message}`);
+    return {
+      success: false,
+      error: error?.message || "Failed to approve payout",
+    };
   }
 }
