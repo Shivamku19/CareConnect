@@ -77,7 +77,7 @@ export default function VerifiedDoctors({ doctors }) {
       <Card className="bg-card border-muted">
         <div className="flex flex-col md:flex-row md:items-center justify-between p-6 pb-2 gap-4">
           <div className="space-y-1.5">
-            <CardTitle className="text-xl font-bold text-white">
+            <CardTitle className="text-xl font-bold text-slate-900 dark:text-white">
               Manage Doctors
             </CardTitle>
             <CardDescription>
@@ -114,9 +114,9 @@ export default function VerifiedDoctors({ doctors }) {
                     <CardContent className="p-4">
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="flex items-center gap-4">
-                          <User className="h-5 w-5 text-teal-400" />
+                          <User className="h-5 w-5 text-teal-600 dark:text-teal-400" />
                           <div>
-                            <h3 className="font-medium text-white">
+                            <h3 className="font-medium text-slate-900 dark:text-white">
                               {doctor.name}
                             </h3>
                             <p className="text-sm text-muted-foreground">
@@ -131,7 +131,7 @@ export default function VerifiedDoctors({ doctors }) {
                         <div className="flex items-center gap-4">
                           {isSuspended ? (
                             <>
-                              <span className="text-sm font-medium text-red-400">
+                              <span className="text-sm font-medium text-red-600 dark:text-red-400">
                                 Suspended
                               </span>
                               <Button
@@ -151,7 +151,7 @@ export default function VerifiedDoctors({ doctors }) {
                             </>
                           ) : (
                             <>
-                              <span className="text-sm font-medium text-teal-400">
+                              <span className="text-sm font-medium text-teal-600 dark:text-teal-400">
                                 Active
                               </span>
                               <Button
@@ -159,7 +159,7 @@ export default function VerifiedDoctors({ doctors }) {
                                 size="sm"
                                 onClick={() => handleStatusChange(doctor, true)}
                                 disabled={loading}
-                                className="border-red-900/30 text-red-500 hover:bg-red-900/20 hover:text-red-400 bg-transparent"
+                                className="border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700 dark:border-red-900/30 dark:text-red-500 dark:hover:bg-red-900/20 dark:hover:text-red-400 bg-transparent"
                               >
                                 {loading && targetDoctor?.id === doctor.id ? (
                                   <Loader2 className="h-4 w-4 mr-1 animate-spin" />

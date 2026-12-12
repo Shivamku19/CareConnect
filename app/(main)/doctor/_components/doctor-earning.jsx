@@ -81,73 +81,73 @@ export function DoctorEarnings({ earnings, payouts = [] }) {
     <div className="space-y-6">
       {/* Earnings Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Card className="border-teal-900/20">
+        <Card className="border-teal-200 dark:border-teal-900/20">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">
                   Available Credits
                 </p>
-                <p className="text-3xl font-bold text-white">
+                <p className="text-3xl font-bold text-slate-900 dark:text-white">
                   {availableCredits}
                 </p>
                 <p className="text-xs text-muted-foreground">
                   ${availablePayout.toFixed(2)} available for payout
                 </p>
               </div>
-              <div className="bg-teal-900/20 p-3 rounded-full">
-                <Coins className="h-6 w-6 text-teal-400" />
+              <div className="bg-teal-50 dark:bg-teal-900/20 p-3 rounded-full">
+                <Coins className="h-6 w-6 text-teal-600 dark:text-teal-400" />
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-teal-900/20">
+        <Card className="border-teal-200 dark:border-teal-900/20">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">This Month</p>
-                <p className="text-3xl font-bold text-white">
+                <p className="text-3xl font-bold text-slate-900 dark:text-white">
                   ${thisMonthEarnings.toFixed(2)}
                 </p>
               </div>
-              <div className="bg-teal-900/20 p-3 rounded-full">
-                <TrendingUp className="h-6 w-6 text-teal-400" />
+              <div className="bg-teal-50 dark:bg-teal-900/20 p-3 rounded-full">
+                <TrendingUp className="h-6 w-6 text-teal-600 dark:text-teal-400" />
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-teal-900/20">
+        <Card className="border-teal-200 dark:border-teal-900/20">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">
                   Total Appointments
                 </p>
-                <p className="text-3xl font-bold text-white">
+                <p className="text-3xl font-bold text-slate-900 dark:text-white">
                   {completedAppointments}
                 </p>
                 <p className="text-xs text-muted-foreground">completed</p>
               </div>
-              <div className="bg-teal-900/20 p-3 rounded-full">
-                <Calendar className="h-6 w-6 text-teal-400" />
+              <div className="bg-teal-50 dark:bg-teal-900/20 p-3 rounded-full">
+                <Calendar className="h-6 w-6 text-teal-600 dark:text-teal-400" />
               </div>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="border-teal-900/20">
+        <Card className="border-teal-200 dark:border-teal-900/20">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-muted-foreground">Avg/Month</p>
-                <p className="text-3xl font-bold text-white">
+                <p className="text-3xl font-bold text-slate-900 dark:text-white">
                   ${averageEarningsPerMonth.toFixed(2)}
                 </p>
               </div>
-              <div className="bg-teal-900/20 p-3 rounded-full">
-                <BarChart3 className="h-6 w-6 text-teal-400" />
+              <div className="bg-teal-50 dark:bg-teal-900/20 p-3 rounded-full">
+                <BarChart3 className="h-6 w-6 text-teal-600 dark:text-teal-400" />
               </div>
             </div>
           </CardContent>
@@ -155,31 +155,31 @@ export function DoctorEarnings({ earnings, payouts = [] }) {
       </div>
 
       {/* Payout Section */}
-      <Card className="border-teal-900/20">
+      <Card className="border-teal-200 dark:border-teal-900/20">
         <CardHeader>
-          <CardTitle className="text-xl font-bold text-white flex items-center">
-            <CreditCard className="h-5 w-5 mr-2 text-teal-400" />
+          <CardTitle className="text-xl font-bold text-slate-900 dark:text-white flex items-center">
+            <CreditCard className="h-5 w-5 mr-2 text-teal-600 dark:text-teal-400" />
             Payout Management
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {/* Current Payout Status */}
-          <div className="bg-muted/20 p-4 rounded-lg border border-teal-900/20">
+          <div className="bg-muted/40 dark:bg-muted/20 p-4 rounded-lg border border-teal-200 dark:border-teal-900/20">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-lg font-medium text-white">
+              <h3 className="text-lg font-medium text-slate-900 dark:text-white">
                 Available for Payout
               </h3>
               {pendingPayout ? (
                 <Badge
                   variant="outline"
-                  className="bg-amber-900/20 border-amber-900/30 text-amber-400"
+                  className="bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-900/20 dark:border-amber-900/30 dark:text-amber-400"
                 >
                   PROCESSING
                 </Badge>
               ) : (
                 <Badge
                   variant="outline"
-                  className="bg-teal-900/20 border-teal-900/30 text-teal-400"
+                  className="bg-teal-50 border-teal-200 text-teal-700 dark:bg-teal-900/20 dark:border-teal-900/30 dark:text-teal-400"
                 >
                   Available
                 </Badge>
@@ -191,19 +191,19 @@ export function DoctorEarnings({ earnings, payouts = [] }) {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
                   <div>
                     <p className="text-muted-foreground">Pending Credits</p>
-                    <p className="text-white font-medium">
+                    <p className="text-slate-900 dark:text-white font-medium">
                       {pendingPayout.credits}
                     </p>
                   </div>
                   <div>
                     <p className="text-muted-foreground">Pending Amount</p>
-                    <p className="text-white font-medium">
+                    <p className="text-slate-900 dark:text-white font-medium">
                       ${pendingPayout.netAmount.toFixed(2)}
                     </p>
                   </div>
                   <div>
                     <p className="text-muted-foreground">PayPal Email</p>
-                    <p className="text-white font-medium text-xs">
+                    <p className="text-slate-900 dark:text-white font-medium text-xs">
                       {pendingPayout.paypalEmail}
                     </p>
                   </div>
@@ -221,17 +221,17 @@ export function DoctorEarnings({ earnings, payouts = [] }) {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
                 <div>
                   <p className="text-muted-foreground">Available Credits</p>
-                  <p className="text-white font-medium">{availableCredits}</p>
+                  <p className="text-slate-900 dark:text-white font-medium">{availableCredits}</p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Payout Amount</p>
-                  <p className="text-white font-medium">
+                  <p className="text-slate-900 dark:text-white font-medium">
                     ${availablePayout.toFixed(2)}
                   </p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Platform Fee</p>
-                  <p className="text-white font-medium">
+                  <p className="text-slate-900 dark:text-white font-medium">
                     ${platformFee.toFixed(2)}
                   </p>
                 </div>
@@ -270,15 +270,15 @@ export function DoctorEarnings({ earnings, payouts = [] }) {
           {/* Payout History */}
           {payouts.length > 0 && (
             <div className="space-y-2">
-              <h3 className="text-lg font-medium text-white">Payout History</h3>
+              <h3 className="text-lg font-medium text-slate-900 dark:text-white">Payout History</h3>
               <div className="space-y-2">
                 {payouts.slice(0, 5).map((payout) => (
                   <div
                     key={payout.id}
-                    className="flex items-center justify-between p-3 rounded-md bg-muted/10 border border-teal-900/10"
+                    className="flex items-center justify-between p-3 rounded-md bg-muted/30 dark:bg-muted/10 border border-teal-200/70 dark:border-teal-900/10"
                   >
                     <div>
-                      <p className="text-white font-medium">
+                      <p className="text-slate-900 dark:text-white font-medium">
                         {format(new Date(payout.createdAt), "MMM d, yyyy")}
                       </p>
                       <p className="text-sm text-muted-foreground">
@@ -293,8 +293,8 @@ export function DoctorEarnings({ earnings, payouts = [] }) {
                       variant="outline"
                       className={
                         payout.status === "PROCESSED"
-                          ? "bg-teal-900/20 border-teal-900/30 text-teal-400"
-                          : "bg-amber-900/20 border-amber-900/30 text-amber-400"
+                          ? "bg-teal-50 border-teal-200 text-teal-700 dark:bg-teal-900/20 dark:border-teal-900/30 dark:text-teal-400"
+                          : "bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-900/20 dark:border-amber-900/30 dark:text-amber-400"
                       }
                     >
                       {payout.status}
@@ -311,7 +311,7 @@ export function DoctorEarnings({ earnings, payouts = [] }) {
       <Dialog open={showPayoutDialog} onOpenChange={setShowPayoutDialog}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-white">
+            <DialogTitle className="text-xl font-bold text-slate-900 dark:text-white">
               Request Payout
             </DialogTitle>
             <DialogDescription>
@@ -320,16 +320,16 @@ export function DoctorEarnings({ earnings, payouts = [] }) {
           </DialogHeader>
 
           <form onSubmit={handlePayoutRequest} className="space-y-4">
-            <div className="bg-muted/20 p-4 rounded-lg space-y-2">
+            <div className="bg-muted/40 dark:bg-muted/20 p-4 rounded-lg space-y-2">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">
                   Available credits:
                 </span>
-                <span className="text-white">{availableCredits}</span>
+                <span className="text-slate-900 dark:text-white">{availableCredits}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Gross amount:</span>
-                <span className="text-white">
+                <span className="text-slate-900 dark:text-white">
                   ${(availableCredits * 10).toFixed(2)}
                 </span>
               </div>
@@ -337,11 +337,11 @@ export function DoctorEarnings({ earnings, payouts = [] }) {
                 <span className="text-muted-foreground">
                   Platform fee (20%):
                 </span>
-                <span className="text-white">-${platformFee.toFixed(2)}</span>
+                <span className="text-slate-900 dark:text-white">-${platformFee.toFixed(2)}</span>
               </div>
-              <div className="border-t border-teal-900/20 pt-2 flex justify-between font-medium">
-                <span className="text-white">Net payout:</span>
-                <span className="text-teal-400">
+              <div className="border-t border-teal-200 dark:border-teal-900/20 pt-2 flex justify-between font-medium">
+                <span className="text-slate-900 dark:text-white">Net payout:</span>
+                <span className="text-teal-600 dark:text-teal-400">
                   ${availablePayout.toFixed(2)}
                 </span>
               </div>
@@ -355,7 +355,7 @@ export function DoctorEarnings({ earnings, payouts = [] }) {
                 placeholder="your-email@paypal.com"
                 value={paypalEmail}
                 onChange={(e) => setPaypalEmail(e.target.value)}
-                className="bg-background border-teal-900/20"
+                className="bg-background border-teal-200 dark:border-teal-900/20"
                 required
               />
               <p className="text-sm text-muted-foreground">
@@ -378,7 +378,7 @@ export function DoctorEarnings({ earnings, payouts = [] }) {
                 variant="outline"
                 onClick={() => setShowPayoutDialog(false)}
                 disabled={loading}
-                className="border-teal-900/30"
+                className="border-teal-200 dark:border-teal-900/30"
               >
                 Cancel
               </Button>

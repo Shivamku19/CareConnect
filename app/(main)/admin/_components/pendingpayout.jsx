@@ -92,7 +92,7 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
         <CardHeader className="pb-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <CardTitle className="text-xl font-bold text-white">
+              <CardTitle className="text-xl font-bold text-slate-900 dark:text-white">
                 Payout Management
               </CardTitle>
               <CardDescription>
@@ -109,19 +109,19 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
               <TabsList className="bg-muted/40 border border-muted p-1">
                 <TabsTrigger
                   value="pending"
-                  className="data-[state=active]:bg-teal-950/40 data-[state=active]:text-teal-300 text-xs sm:text-sm"
+                  className="data-[state=active]:bg-teal-50 data-[state=active]:text-teal-700 dark:data-[state=active]:bg-teal-950/40 dark:data-[state=active]:text-teal-300 text-xs sm:text-sm"
                 >
                   <Clock className="h-3.5 w-3.5 mr-1.5" />
                   Pending
                   {payouts.length > 0 && (
-                    <span className="ml-1.5 px-1.5 py-0.2 bg-teal-500/20 text-teal-300 rounded-full text-xs font-semibold">
+                    <span className="ml-1.5 px-1.5 py-0.2 bg-teal-500/15 text-teal-700 dark:bg-teal-500/20 dark:text-teal-300 rounded-full text-xs font-semibold">
                       {payouts.length}
                     </span>
                   )}
                 </TabsTrigger>
                 <TabsTrigger
                   value="history"
-                  className="data-[state=active]:bg-muted data-[state=active]:text-white text-xs sm:text-sm"
+                  className="data-[state=active]:bg-white data-[state=active]:text-slate-900 dark:data-[state=active]:bg-muted dark:data-[state=active]:text-white text-xs sm:text-sm"
                 >
                   <History className="h-3.5 w-3.5 mr-1.5" />
                   History
@@ -142,7 +142,7 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
               {payouts.length === 0 ? (
                 <div className="text-center py-12 text-muted-foreground">
                   <DollarSign className="h-10 w-10 mx-auto text-muted-foreground/40 mb-2" />
-                  <p className="text-base font-medium text-white mb-1">
+                  <p className="text-base font-medium text-slate-900 dark:text-white mb-1">
                     No pending payout requests
                   </p>
                   <p className="text-sm">
@@ -154,16 +154,16 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                   {payouts.map((payout) => (
                     <Card
                       key={payout.id}
-                      className="bg-background border-muted hover:border-teal-700/30 transition-all"
+                      className="bg-background border-muted hover:border-teal-400 dark:hover:border-teal-700/30 transition-all"
                     >
                       <CardContent className="p-4 sm:p-5">
                         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                           <div className="flex items-start gap-3.5">
-                            <div className="bg-teal-950/40 border border-teal-800/30 rounded-full p-2.5 mt-0.5">
-                              <User className="h-5 w-5 text-teal-400" />
+                            <div className="bg-teal-50 border border-teal-200 dark:bg-teal-950/40 dark:border-teal-800/30 rounded-full p-2.5 mt-0.5">
+                              <User className="h-5 w-5 text-teal-600 dark:text-teal-400" />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <h3 className="font-semibold text-white text-base">
+                              <h3 className="font-semibold text-slate-900 dark:text-white text-base">
                                 Dr. {payout.doctor?.name || "Doctor"}
                               </h3>
                               <p className="text-sm text-muted-foreground">
@@ -171,8 +171,8 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                               </p>
                               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-2.5 text-sm text-muted-foreground">
                                 <div className="flex items-center">
-                                  <DollarSign className="h-4 w-4 mr-1 text-teal-400 shrink-0" />
-                                  <span className="font-medium text-white">
+                                  <DollarSign className="h-4 w-4 mr-1 text-teal-600 dark:text-teal-400 shrink-0" />
+                                  <span className="font-medium text-slate-900 dark:text-white">
                                     ${payout.netAmount?.toFixed(2) || "0.00"}
                                   </span>
                                   <span className="ml-1 text-xs text-muted-foreground">
@@ -180,7 +180,7 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                                   </span>
                                 </div>
                                 <div className="flex items-center">
-                                  <Mail className="h-3.5 w-3.5 mr-1 text-teal-400 shrink-0" />
+                                  <Mail className="h-3.5 w-3.5 mr-1 text-teal-600 dark:text-teal-400 shrink-0" />
                                   <span className="text-xs break-all">
                                     {payout.paypalEmail}
                                   </span>
@@ -201,14 +201,14 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                             <div className="flex items-center gap-2">
                               <Badge
                                 variant="outline"
-                                className="bg-amber-900/20 border-amber-900/30 text-amber-400 text-xs px-2.5 py-0.5"
+                                className="bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-900/20 dark:border-amber-900/30 dark:text-amber-400 text-xs px-2.5 py-0.5"
                               >
                                 Pending
                               </Badge>
                               {!hasSufficientCredits(payout) && (
                                 <Badge
                                   variant="outline"
-                                  className="bg-red-900/20 border-red-900/30 text-red-400 text-xs px-2.5 py-0.5"
+                                  className="bg-red-50 border-red-200 text-red-700 dark:bg-red-900/20 dark:border-red-900/30 dark:text-red-400 text-xs px-2.5 py-0.5"
                                 >
                                   Insufficient Credits ({payout.doctor?.credits ?? 0}/
                                   {payout.credits})
@@ -220,7 +220,7 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                                 variant="outline"
                                 size="sm"
                                 onClick={() => handleViewDetails(payout)}
-                                className="border-teal-900/30 hover:bg-muted/80 text-xs"
+                                className="border-teal-200 dark:border-teal-900/30 hover:bg-muted/80 text-xs"
                               >
                                 View Details
                               </Button>
@@ -248,7 +248,7 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
               {processedPayouts.length === 0 ? (
                 <div className="text-center py-12 text-muted-foreground">
                   <History className="h-10 w-10 mx-auto text-muted-foreground/40 mb-2" />
-                  <p className="text-base font-medium text-white mb-1">
+                  <p className="text-base font-medium text-slate-900 dark:text-white mb-1">
                     No payout history yet
                   </p>
                   <p className="text-sm">
@@ -269,7 +269,7 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                               <User className="h-5 w-5 text-muted-foreground" />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <h3 className="font-semibold text-white text-base">
+                              <h3 className="font-semibold text-slate-900 dark:text-white text-base">
                                 Dr. {payout.doctor?.name || "Doctor"}
                               </h3>
                               <p className="text-sm text-muted-foreground">
@@ -277,8 +277,8 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                               </p>
                               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-2.5 text-sm text-muted-foreground">
                                 <div className="flex items-center">
-                                  <DollarSign className="h-4 w-4 mr-1 text-teal-400 shrink-0" />
-                                  <span className="font-medium text-white">
+                                  <DollarSign className="h-4 w-4 mr-1 text-teal-600 dark:text-teal-400 shrink-0" />
+                                  <span className="font-medium text-slate-900 dark:text-white">
                                     ${payout.netAmount?.toFixed(2) || "0.00"}
                                   </span>
                                   <span className="ml-1 text-xs text-muted-foreground">
@@ -286,7 +286,7 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                                   </span>
                                 </div>
                                 <div className="flex items-center">
-                                  <Mail className="h-3.5 w-3.5 mr-1 text-teal-400 shrink-0" />
+                                  <Mail className="h-3.5 w-3.5 mr-1 text-teal-600 dark:text-teal-400 shrink-0" />
                                   <span className="text-xs break-all">
                                     {payout.paypalEmail}
                                   </span>
@@ -313,7 +313,7 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                           <div className="flex items-center gap-2 self-end lg:self-center">
                             <Badge
                               variant="outline"
-                              className="bg-teal-900/20 border-teal-900/30 text-teal-400 text-xs px-2.5 py-0.5"
+                              className="bg-teal-50 border-teal-200 text-teal-700 dark:bg-teal-900/20 dark:border-teal-900/30 dark:text-teal-400 text-xs px-2.5 py-0.5"
                             >
                               <Check className="h-3 w-3 mr-1" />
                               Processed
@@ -333,9 +333,9 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
       {/* Payout Details Dialog */}
       {selectedPayout && !showApproveDialog && (
         <Dialog open={!!selectedPayout} onOpenChange={closeDialogs}>
-          <DialogContent className="max-w-2xl bg-card border-teal-900/30 text-white">
+          <DialogContent className="max-w-2xl bg-card border-teal-200 text-slate-900 dark:border-teal-900/30 dark:text-white">
             <DialogHeader>
-              <DialogTitle className="text-xl font-bold text-white">
+              <DialogTitle className="text-xl font-bold text-slate-900 dark:text-white">
                 Payout Request Details
               </DialogTitle>
               <DialogDescription className="text-muted-foreground">
@@ -347,15 +347,15 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
               {/* Doctor Information */}
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <Stethoscope className="h-5 w-5 text-teal-400" />
-                  <h3 className="text-white font-medium">Doctor Information</h3>
+                  <Stethoscope className="h-5 w-5 text-teal-600 dark:text-teal-400" />
+                  <h3 className="text-slate-900 dark:text-white font-medium">Doctor Information</h3>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-muted/20 p-4 rounded-lg border border-teal-900/20">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-muted/40 dark:bg-muted/20 p-4 rounded-lg border border-teal-200 dark:border-teal-900/20">
                   <div>
                     <p className="text-xs font-medium text-muted-foreground">
                       Name
                     </p>
-                    <p className="text-sm font-medium text-white mt-0.5">
+                    <p className="text-sm font-medium text-slate-900 dark:text-white mt-0.5">
                       Dr. {selectedPayout.doctor?.name || "Doctor"}
                     </p>
                   </div>
@@ -363,7 +363,7 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                     <p className="text-xs font-medium text-muted-foreground">
                       Email
                     </p>
-                    <p className="text-sm font-medium text-white break-all mt-0.5">
+                    <p className="text-sm font-medium text-slate-900 dark:text-white break-all mt-0.5">
                       {selectedPayout.doctor?.email || "N/A"}
                     </p>
                   </div>
@@ -371,7 +371,7 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                     <p className="text-xs font-medium text-muted-foreground">
                       Specialty
                     </p>
-                    <p className="text-sm text-white mt-0.5">
+                    <p className="text-sm text-slate-900 dark:text-white mt-0.5">
                       {selectedPayout.doctor?.specialty || "N/A"}
                     </p>
                   </div>
@@ -379,7 +379,7 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                     <p className="text-xs font-medium text-muted-foreground">
                       Current Credit Balance
                     </p>
-                    <p className="text-sm font-semibold text-white mt-0.5">
+                    <p className="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">
                       {selectedPayout.doctor?.credits ?? 0} credits
                     </p>
                   </div>
@@ -389,15 +389,15 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
               {/* Payout Information */}
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <DollarSign className="h-5 w-5 text-teal-400" />
-                  <h3 className="text-white font-medium">Payout Breakdown</h3>
+                  <DollarSign className="h-5 w-5 text-teal-600 dark:text-teal-400" />
+                  <h3 className="text-slate-900 dark:text-white font-medium">Payout Breakdown</h3>
                 </div>
-                <div className="bg-muted/20 p-4 rounded-lg border border-teal-900/20 space-y-3 text-sm">
+                <div className="bg-muted/40 dark:bg-muted/20 p-4 rounded-lg border border-teal-200 dark:border-teal-900/20 space-y-3 text-sm">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">
                       Credits being paid out:
                     </span>
-                    <span className="text-white font-medium">
+                    <span className="text-slate-900 dark:text-white font-medium">
                       {selectedPayout.credits} credits
                     </span>
                   </div>
@@ -405,7 +405,7 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                     <span className="text-muted-foreground">
                       Gross amount ($10 USD / credit):
                     </span>
-                    <span className="text-white">
+                    <span className="text-slate-900 dark:text-white">
                       ${selectedPayout.amount?.toFixed(2) || "0.00"}
                     </span>
                   </div>
@@ -413,21 +413,21 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                     <span className="text-muted-foreground">
                       Platform fee ($2 USD / credit):
                     </span>
-                    <span className="text-amber-400">
+                    <span className="text-amber-600 dark:text-amber-400">
                       -${selectedPayout.platformFee?.toFixed(2) || "0.00"}
                     </span>
                   </div>
-                  <div className="border-t border-teal-900/20 pt-3 flex justify-between font-semibold">
-                    <span className="text-white">Doctor receives:</span>
-                    <span className="text-teal-400 text-base">
+                  <div className="border-t border-teal-200 dark:border-teal-900/20 pt-3 flex justify-between font-semibold">
+                    <span className="text-slate-900 dark:text-white">Doctor receives:</span>
+                    <span className="text-teal-600 dark:text-teal-400 text-base">
                       ${selectedPayout.netAmount?.toFixed(2) || "0.00"} USD
                     </span>
                   </div>
-                  <div className="border-t border-teal-900/20 pt-3">
+                  <div className="border-t border-teal-200 dark:border-teal-900/20 pt-3">
                     <p className="text-xs font-medium text-muted-foreground">
                       PayPal Destination Email
                     </p>
-                    <p className="text-white font-mono text-sm mt-0.5">
+                    <p className="text-slate-900 dark:text-white font-mono text-sm mt-0.5">
                       {selectedPayout.paypalEmail}
                     </p>
                   </div>
@@ -452,7 +452,7 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
               <Button
                 variant="outline"
                 onClick={closeDialogs}
-                className="border-teal-900/30 text-white hover:bg-muted/80"
+                className="border-teal-200 text-slate-900 dark:border-teal-900/30 dark:text-white hover:bg-muted/80"
               >
                 Close
               </Button>
@@ -472,9 +472,9 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
       {/* Approval Confirmation Dialog */}
       {showApproveDialog && selectedPayout && (
         <Dialog open={showApproveDialog} onOpenChange={closeDialogs}>
-          <DialogContent className="max-w-md bg-card border-teal-900/30 text-white">
+          <DialogContent className="max-w-md bg-card border-teal-200 text-slate-900 dark:border-teal-900/30 dark:text-white">
             <DialogHeader>
-              <DialogTitle className="text-xl font-bold text-white">
+              <DialogTitle className="text-xl font-bold text-slate-900 dark:text-white">
                 Confirm Payout Approval
               </DialogTitle>
               <DialogDescription className="text-muted-foreground">
@@ -494,11 +494,11 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                   </AlertDescription>
                 </Alert>
               ) : (
-                <Alert className="border-teal-900/30 bg-teal-950/20">
-                  <AlertCircle className="h-4 w-4 text-teal-400" />
+                <Alert className="border-teal-200 bg-teal-50/70 dark:border-teal-900/30 dark:bg-teal-950/20">
+                  <AlertCircle className="h-4 w-4 text-teal-600 dark:text-teal-400" />
                   <AlertDescription className="text-xs text-muted-foreground">
                     Confirming this payout will:
-                    <ul className="mt-1.5 space-y-1 list-disc pl-4 text-white">
+                    <ul className="mt-1.5 space-y-1 list-disc pl-4 text-slate-900 dark:text-white">
                       <li>
                         Deduct {selectedPayout.credits} credits from Dr.{" "}
                         {selectedPayout.doctor?.name || "Doctor"}&apos;s account
@@ -510,22 +510,22 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                 </Alert>
               )}
 
-              <div className="bg-muted/20 p-4 rounded-lg border border-teal-900/20 space-y-2 text-sm">
+              <div className="bg-muted/40 dark:bg-muted/20 p-4 rounded-lg border border-teal-200 dark:border-teal-900/20 space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Doctor:</span>
-                  <span className="text-white font-medium">
+                  <span className="text-slate-900 dark:text-white font-medium">
                     Dr. {selectedPayout.doctor?.name || "Doctor"}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Net Payout:</span>
-                  <span className="text-teal-400 font-semibold text-base">
+                  <span className="text-teal-600 dark:text-teal-400 font-semibold text-base">
                     ${selectedPayout.netAmount?.toFixed(2) || "0.00"}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">PayPal:</span>
-                  <span className="text-white text-xs font-mono break-all">
+                  <span className="text-slate-900 dark:text-white text-xs font-mono break-all">
                     {selectedPayout.paypalEmail}
                   </span>
                 </div>
@@ -539,7 +539,7 @@ export function PendingPayouts({ payouts = [], processedPayouts = [] }) {
                 variant="outline"
                 onClick={closeDialogs}
                 disabled={loading}
-                className="border-teal-900/30 text-white hover:bg-muted/80"
+                className="border-teal-200 text-slate-900 dark:border-teal-900/30 dark:text-white hover:bg-muted/80"
               >
                 Cancel
               </Button>

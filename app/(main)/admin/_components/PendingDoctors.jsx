@@ -59,7 +59,7 @@ const PendingDoctors = ({ doctors }) => {
     <div>
       <Card className="bg-card border-muted">
         <CardHeader>
-          <CardTitle className="text-xl font-bold text-white">
+          <CardTitle className="text-xl font-bold text-slate-900 dark:text-white">
             Pending Doctor Verifications
           </CardTitle>
           <CardDescription>
@@ -81,9 +81,9 @@ const PendingDoctors = ({ doctors }) => {
                   <CardContent className="p-4">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div className="flex items-center gap-4">
-                        <User className="h-5 w-5 text-teal-400" />
+                        <User className="h-5 w-5 text-teal-600 dark:text-teal-400" />
                         <div>
-                          <h3 className="font-medium text-white">
+                          <h3 className="font-medium text-slate-900 dark:text-white">
                             {doctor.name}
                           </h3>
                           <p className="text-sm text-muted-foreground">
@@ -95,7 +95,7 @@ const PendingDoctors = ({ doctors }) => {
                       <div className="flex items-center gap-4">
                         <Badge
                           variant="outline"
-                          className="bg-amber-900/20 border-amber-900/30 text-amber-400"
+                          className="bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-900/20 dark:border-amber-900/30 dark:text-amber-400"
                         >
                           Pending
                         </Badge>
@@ -122,7 +122,7 @@ const PendingDoctors = ({ doctors }) => {
           <DialogTrigger>Open</DialogTrigger>
           <DialogContent className="sm:max-w-3xl">
             <DialogHeader>
-              <DialogTitle className="text-xl font-bold text-white">
+              <DialogTitle className="text-xl font-bold text-slate-900 dark:text-white">
                 Doctor Verification Details
               </DialogTitle>
 
@@ -138,7 +138,7 @@ const PendingDoctors = ({ doctors }) => {
                   <h4 className="text-sm font-medium text-muted-foreground">
                     Full Name
                   </h4>
-                  <p className="text-base font-medium text-white">
+                  <p className="text-base font-medium text-slate-900 dark:text-white">
                     {selectedDoctor.name}
                   </p>
                 </div>
@@ -147,7 +147,7 @@ const PendingDoctors = ({ doctors }) => {
                   <h4 className="text-sm font-medium text-muted-foreground">
                     Email
                   </h4>
-                  <p className="text-base font-medium text-white break-all">
+                  <p className="text-base font-medium text-slate-900 dark:text-white break-all">
                     {selectedDoctor.email}
                   </p>
                 </div>
@@ -156,18 +156,18 @@ const PendingDoctors = ({ doctors }) => {
                   <h4 className="text-sm font-medium text-muted-foreground">
                     Application Date
                   </h4>
-                  <p className="text-base font-medium text-white">
+                  <p className="text-base font-medium text-slate-900 dark:text-white">
                     {format(new Date(selectedDoctor.createdAt), "PPP")}
                   </p>
                 </div>
               </div>
 
-              <Separator className="bg-teal-900/20" />
+              <Separator className="bg-teal-200 dark:bg-teal-900/20" />
 
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
-                  <Medal className="h-5 w-5 text-teal-400" />
-                  <h3 className="text-white font-medium">
+                  <Medal className="h-5 w-5 text-teal-600 dark:text-teal-400" />
+                  <h3 className="text-slate-900 dark:text-white font-medium">
                     Professional Information
                   </h3>
                 </div>
@@ -177,7 +177,7 @@ const PendingDoctors = ({ doctors }) => {
                     <h4 className="text-sm font-medium text-muted-foreground">
                       Specialty
                     </h4>
-                    <p className="text-base font-medium text-white">
+                    <p className="text-base font-medium text-slate-900 dark:text-white">
                       {selectedDoctor.specialty}
                     </p>
                   </div>
@@ -186,7 +186,7 @@ const PendingDoctors = ({ doctors }) => {
                     <h4 className="text-sm font-medium text-muted-foreground">
                       Years of Experience
                     </h4>
-                    <p className="text-base font-medium text-white">
+                    <p className="text-base font-medium text-slate-900 dark:text-white">
                       {selectedDoctor.experience} years
                     </p>
                   </div>
@@ -199,7 +199,7 @@ const PendingDoctors = ({ doctors }) => {
                       href={selectedDoctor.credentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-teal-400 hover:text-teal-300 flex items-center w-fit text-sm font-medium"
+                      className="text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300 flex items-center w-fit text-sm font-medium"
                     >
                       View Credentials
                       <ExternalLink className="h-4 w-4 ml-1" />
@@ -210,8 +210,8 @@ const PendingDoctors = ({ doctors }) => {
 
               <div className="space-y-2 pt-2">
                 <div className="flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-teal-400" />
-                  <h3 className="text-white font-medium">
+                  <FileText className="h-5 w-5 text-teal-600 dark:text-teal-400" />
+                  <h3 className="text-slate-900 dark:text-white font-medium">
                     Service Description
                   </h3>
                 </div>

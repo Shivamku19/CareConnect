@@ -34,7 +34,7 @@ const DoctorDashboard = async () => {
       {/* Back to Home Button */}
       <div className="flex justify-start mb-6">
         <Link href="/">
-          <Button variant="outline" size="sm" className="border-teal-900/30 bg-background text-teal-400 hover:bg-teal-900/20 hover:text-teal-300">
+          <Button variant="outline" size="sm" className="border-teal-200 bg-background text-teal-700 hover:bg-teal-50 hover:text-teal-800 dark:border-teal-900/30 dark:text-teal-400 dark:hover:bg-teal-900/20 dark:hover:text-teal-300">
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Home
           </Button>
@@ -43,7 +43,7 @@ const DoctorDashboard = async () => {
 
       {/* Page Header */}
       <div className="flex items-center gap-3 mb-10">
-        <Stethoscope className="h-12 w-12 text-teal-400" />
+        <Stethoscope className="h-12 w-12 text-teal-600 dark:text-teal-400" />
         <h1 className="text-4xl md:text-5xl font-bold gradient-title">
           Doctor Dashboard
         </h1>
@@ -55,10 +55,10 @@ const DoctorDashboard = async () => {
         className="grid grid-cols-1 lg:grid-cols-4 gap-6"
         orientation="vertical"
       >
-        <TabsList className="lg:col-span-1 flex flex-row lg:flex-col w-full h-auto p-2 bg-muted/20 border-none rounded-md gap-2 justify-start items-start overflow-x-auto">
+        <TabsList className="lg:col-span-1 flex flex-row lg:flex-col w-full h-auto p-2 bg-muted/40 dark:bg-muted/20 border-none rounded-md gap-2 justify-start items-start overflow-x-auto">
           <TabsTrigger 
             value="appointments" 
-            className="flex-1 justify-start px-4 py-3 w-full data-[state=active]:bg-muted data-[state=active]:text-white text-muted-foreground whitespace-nowrap"
+            className="flex-1 justify-start px-4 py-3 w-full data-[state=active]:bg-muted data-[state=active]:text-slate-900 dark:data-[state=active]:text-white text-muted-foreground whitespace-nowrap"
           >
             <Calendar className="h-4 w-4 mr-3" />
             Appointments
@@ -66,7 +66,7 @@ const DoctorDashboard = async () => {
 
           <TabsTrigger
             value="availability"
-            className="flex-1 justify-start px-4 py-3 w-full data-[state=active]:bg-muted data-[state=active]:text-white text-muted-foreground whitespace-nowrap"
+            className="flex-1 justify-start px-4 py-3 w-full data-[state=active]:bg-muted data-[state=active]:text-slate-900 dark:data-[state=active]:text-white text-muted-foreground whitespace-nowrap"
           >
             <Clock className="h-4 w-4 mr-2 hidden md:inline" />
             <span>Availability</span>
@@ -74,7 +74,7 @@ const DoctorDashboard = async () => {
 
           <TabsTrigger
             value="earnings"
-            className="flex-1 justify-start px-4 py-3 w-full data-[state=active]:bg-muted data-[state=active]:text-white text-muted-foreground whitespace-nowrap"
+            className="flex-1 justify-start px-4 py-3 w-full data-[state=active]:bg-muted data-[state=active]:text-slate-900 dark:data-[state=active]:text-white text-muted-foreground whitespace-nowrap"
           >
             <DollarSign className="h-4 w-4 mr-2 hidden md:inline" />
             <span>Earnings</span>
