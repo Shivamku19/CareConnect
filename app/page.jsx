@@ -16,16 +16,16 @@ export default function Home() {
             <div className="max-w-3xl space-y-6">
               <Badge
                 variant="outline"
-                className="bg-teal-900/30 border-teal-700/30 px-4 py-2 text-teal-400 text-sm font-medium"
+                className="bg-teal-50 border-teal-200 text-teal-700 dark:bg-teal-900/30 dark:border-teal-700/30 dark:text-teal-400 px-4 py-2 text-sm font-medium"
               >
                 Your health, connected
               </Badge>
 
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight text-white">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight text-slate-900 dark:text-white">
                 Expert doctors,
                 <br />
                 just a{" "}
-                <span className="text-white whitespace-nowrap">
+                <span className="text-slate-900 dark:text-white whitespace-nowrap">
                   tap away
                 </span>
               </h1>
@@ -64,7 +64,7 @@ export default function Home() {
       <section className="py-20 bg-muted/30">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
               How It Works
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
@@ -76,13 +76,13 @@ export default function Home() {
               return (
                 <Card
                   key={index}
-                  className="border-teal-900/20 bg-muted/20 hover:bg-muted/40 hover:border-teal-500/50 hover:shadow-lg hover:shadow-teal-900/20 hover:-translate-y-1 transition-all duration-300"
+                  className="border-teal-200 bg-white hover:bg-teal-50/40 dark:border-teal-900/20 dark:bg-muted/20 dark:hover:bg-muted/40 hover:border-teal-500/50 hover:shadow-lg hover:shadow-teal-900/10 dark:hover:shadow-teal-900/20 hover:-translate-y-1 transition-all duration-300"
                 >
                   <CardHeader className="pb-2">
-                    <div className="bg-teal-900/20 p-3 rounded-lg w-fit mb-4">
+                    <div className="bg-teal-50 dark:bg-teal-900/20 p-3 rounded-lg w-fit mb-4">
                       {features.icon}
                     </div>
-                    <CardTitle className="text-xl font-semibold text-white">
+                    <CardTitle className="text-xl font-semibold text-slate-900 dark:text-white">
                       {features.title}
                     </CardTitle>
                   </CardHeader>
@@ -100,10 +100,10 @@ export default function Home() {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <Badge className="bg-teal-900/30 border-teal-700/30 px-4 py-1 text-teal-400 text-sm font-medium mb-4">
+            <Badge className="bg-teal-50 border-teal-200 text-teal-700 dark:bg-teal-900/30 dark:border-teal-700/30 dark:text-teal-400 px-4 py-1 text-sm font-medium mb-4">
               Affordable Healthcare
             </Badge>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
               Consultation Packages
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
@@ -115,10 +115,10 @@ export default function Home() {
           <div>
             {/* Pricing Table */}
             <Pricing/>
-            <Card className="mt-12 bg-muted/20 border-teal-900/30">
+            <Card className="mt-12 bg-teal-50/40 border-teal-200 dark:bg-muted/20 dark:border-teal-900/30">
               <CardHeader>
-                <CardTitle className="text-xl font-semibold text-white flex items-center">
-                  <Stethoscope className="h-5 w-5 mr-2 text-teal-400" />
+                <CardTitle className="text-xl font-semibold text-slate-900 dark:text-white flex items-center">
+                  <Stethoscope className="h-5 w-5 mr-2 text-teal-600 dark:text-teal-400" />
                   How Our Credit System Works
                 </CardTitle>
               </CardHeader>
@@ -129,7 +129,7 @@ export default function Home() {
                     return (
                       <li key={index} className="flex items-start">
                         <div>
-                          <Check className="h-4 w-4 text-teal-400" />
+                          <Check className="h-4 w-4 text-teal-600 dark:text-teal-400" />
                         </div>
                         <p
                           className="text-muted-foreground text-lg leading-relaxed"
@@ -149,11 +149,11 @@ export default function Home() {
           <div className="text-center mb-16">
             <Badge
               variant="outline"
-              className="bg-teal-900/30 border-teal-700/30 px-4 py-1 text-teal-400 text-sm font-medium mb-4"
+              className="bg-teal-50 border-teal-200 text-teal-700 dark:bg-teal-900/30 dark:border-teal-700/30 dark:text-teal-400 px-4 py-1 text-sm font-medium mb-4"
             >
               Success Stories
             </Badge>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
               What Our Users Say
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
@@ -165,18 +165,18 @@ export default function Home() {
               return (
                 <Card
                   key={index}
-                  className="border-teal-900/20 bg-muted/20 hover:bg-muted/40 hover:border-teal-500/50 hover:shadow-lg hover:shadow-teal-900/20 hover:-translate-y-1 transition-all duration-300"
+                  className="border-teal-200 bg-white hover:bg-teal-50/40 dark:border-teal-900/20 dark:bg-muted/20 dark:hover:bg-muted/40 hover:border-teal-500/50 hover:shadow-lg hover:shadow-teal-900/10 dark:hover:shadow-teal-900/20 hover:-translate-y-1 transition-all duration-300"
                 >
                   <CardContent className="pt-6">
                     <div className="flex items-center mb-4">
-                      <div className="w-12 h-12 rounded-full bg-teal-900/20 flex items-center justify-center mr-4">
-                        <span className="text-teal-400 font-bold">
+                      <div className="w-12 h-12 rounded-full bg-teal-50 dark:bg-teal-900/20 flex items-center justify-center mr-4">
+                        <span className="text-teal-700 dark:text-teal-400 font-bold">
                           {testimonial.initials}
                         </span>
                       </div>
 
                       <div>
-                        <h4 className="font-semibold text-white">
+                        <h4 className="font-semibold text-slate-900 dark:text-white">
                           {testimonial.name}
                         </h4>
 
@@ -198,10 +198,10 @@ export default function Home() {
       </section>
       <section className="py-20">
         <div className="container mx-auto px-4">
-          <Card className="bg-gradient-to-br from-teal-900/80 via-teal-950 to-background border-teal-800/50 shadow-2xl shadow-teal-900/20">
+          <Card className="bg-gradient-to-br from-teal-50 via-teal-100/60 to-white border-teal-200 shadow-xl shadow-teal-900/10 dark:from-teal-900/80 dark:via-teal-950 dark:to-background dark:border-teal-800/50 dark:shadow-2xl dark:shadow-teal-900/20">
             <CardContent className="p-8 md:p-12 lg:p-16 relative overflow-hidden">
               <div>
-                <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+                <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-6">
                   Ready to take control of your healthcare?
                 </h2>
 
@@ -224,7 +224,7 @@ export default function Home() {
                     <Button
                       variant="outline"
                       size="lg"
-                      className="border-teal-700/30 hover:bg-muted/80"
+                      className="border-teal-300 hover:bg-teal-50 dark:border-teal-700/30 dark:hover:bg-muted/80"
                     >
                       View Pricing
                     </Button>

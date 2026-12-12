@@ -15,6 +15,7 @@ import { Calendar, User, Stethoscope, ShieldCheck, CreditCard } from "lucide-rea
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { ThemeToggle } from "./theme-toggle";
 
 const Header = async () => {
   let user = await checkUser();
@@ -107,11 +108,11 @@ const Header = async () => {
             <Link href="/pricing">
               <Badge
                 variant="outline"
-                className="h-9 bg-teal-900/20 border-teal-700/30 px-3 py-1 flex items-center gap-2"
+                className="h-9 bg-teal-50 border-teal-200 dark:bg-teal-900/20 dark:border-teal-700/30 px-3 py-1 flex items-center gap-2"
               >
-                <CreditCard className="h-3.5 w-3.5 text-teal-400" />
+                <CreditCard className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
 
-                <span className="text-teal-400">
+                <span className="text-teal-700 dark:text-teal-400">
                   {user && user?.role === "PATIENT" ? (
                     <>
                       {user.credits}{" "}
@@ -124,6 +125,8 @@ const Header = async () => {
               </Badge>
             </Link>
           )}
+
+          <ThemeToggle />
 
           <SignedOut>
             <SignInButton>

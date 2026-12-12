@@ -237,15 +237,15 @@ export function AppointmentCard({
 
   return (
     <>
-      <Card className="border-teal-900/20 hover:border-teal-700/30 transition-all">
+      <Card className="border-teal-200 hover:border-teal-400 dark:border-teal-900/20 dark:hover:border-teal-700/30 transition-all">
         <CardContent className="p-4">
           <div className="flex flex-col md:flex-row justify-between gap-4">
             <div className="flex items-start gap-3">
-              <div className="bg-muted/20 rounded-full p-2 mt-1">
+              <div className="bg-muted/50 dark:bg-muted/20 rounded-full p-2 mt-1">
                 {otherPartyIcon}
               </div>
               <div>
-                <h3 className="font-semibold text-lg text-white">
+                <h3 className="font-semibold text-lg text-slate-900 dark:text-white">
                   {userRole === "DOCTOR"
                     ? otherParty.name
                     : `Dr. ${otherParty.name}`}
@@ -278,10 +278,10 @@ export function AppointmentCard({
                 variant="outline"
                 className={
                   appointment.status === "COMPLETED"
-                    ? "bg-teal-900/20 border-teal-900/30 text-teal-400"
+                    ? "bg-teal-50 border-teal-200 text-teal-700 dark:bg-teal-900/20 dark:border-teal-900/30 dark:text-teal-400"
                     : appointment.status === "CANCELLED"
-                    ? "bg-red-900/20 border-red-900/30 text-red-400"
-                    : "bg-amber-900/20 border-amber-900/30 text-amber-400"
+                    ? "bg-red-50 border-red-200 text-red-700 dark:bg-red-900/20 dark:border-red-900/30 dark:text-red-400"
+                    : "bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-900/20 dark:border-amber-900/30 dark:text-amber-400"
                 }
               >
                 {appointment.status}
@@ -307,7 +307,7 @@ export function AppointmentCard({
                 <Button
                   size="sm"
                   variant="outline"
-                  className="border-teal-900/30"
+                  className="border-teal-200 dark:border-teal-900/30"
                   onClick={() => setOpen(true)}
                 >
                   View Details
@@ -321,7 +321,7 @@ export function AppointmentCard({
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-white">
+            <DialogTitle className="text-xl font-bold text-slate-900 dark:text-white">
               Appointment Details
             </DialogTitle>
             <DialogDescription>
@@ -337,11 +337,11 @@ export function AppointmentCard({
                 {otherPartyLabel}
               </h4>
               <div className="flex items-center">
-                <div className="h-5 w-5 text-teal-400 mr-2">
+                <div className="h-5 w-5 text-teal-600 dark:text-teal-400 mr-2">
                   {otherPartyIcon}
                 </div>
                 <div>
-                  <p className="text-white font-medium">
+                  <p className="text-slate-900 dark:text-white font-medium">
                     {userRole === "DOCTOR"
                       ? otherParty.name
                       : `Dr. ${otherParty.name}`}
@@ -366,14 +366,14 @@ export function AppointmentCard({
               </h4>
               <div className="flex flex-col gap-1">
                 <div className="flex items-center">
-                  <Calendar className="h-5 w-5 text-teal-400 mr-2" />
-                  <p className="text-white">
+                  <Calendar className="h-5 w-5 text-teal-600 dark:text-teal-400 mr-2" />
+                  <p className="text-slate-900 dark:text-white">
                     {formatDateTime(appointment.startTime)}
                   </p>
                 </div>
                 <div className="flex items-center">
-                  <Clock className="h-5 w-5 text-teal-400 mr-2" />
-                  <p className="text-white">
+                  <Clock className="h-5 w-5 text-teal-600 dark:text-teal-400 mr-2" />
+                  <p className="text-slate-900 dark:text-white">
                     {formatTime(appointment.startTime)} -{" "}
                     {formatTime(appointment.endTime)}
                   </p>
@@ -389,10 +389,10 @@ export function AppointmentCard({
                 variant="outline"
                 className={
                   appointment.status === "COMPLETED"
-                    ? "bg-teal-900/20 border-teal-900/30 text-teal-400"
+                    ? "bg-teal-50 border-teal-200 text-teal-700 dark:bg-teal-900/20 dark:border-teal-900/30 dark:text-teal-400"
                     : appointment.status === "CANCELLED"
-                    ? "bg-red-900/20 border-red-900/30 text-red-400"
-                    : "bg-amber-900/20 border-amber-900/30 text-amber-400"
+                    ? "bg-red-50 border-red-200 text-red-700 dark:bg-red-900/20 dark:border-red-900/30 dark:text-red-400"
+                    : "bg-amber-50 border-amber-200 text-amber-700 dark:bg-amber-900/20 dark:border-amber-900/30 dark:text-amber-400"
                 }
               >
                 {appointment.status}
@@ -406,8 +406,8 @@ export function AppointmentCard({
                     ? "Patient Description"
                     : "Your Description"}
                 </h4>
-                <div className="p-3 rounded-md bg-muted/20 border border-teal-900/20">
-                  <p className="text-white whitespace-pre-line">
+                <div className="p-3 rounded-md bg-muted/50 dark:bg-muted/20 border border-teal-200 dark:border-teal-900/20">
+                  <p className="text-slate-900 dark:text-white whitespace-pre-line">
                     {appointment.patientDescription}
                   </p>
                 </div>
@@ -455,7 +455,7 @@ export function AppointmentCard({
                       variant="ghost"
                       size="sm"
                       onClick={() => setAction("notes")}
-                      className="h-7 text-teal-400 hover:text-teal-300 hover:bg-teal-900/20"
+                      className="h-7 text-teal-600 hover:text-teal-700 hover:bg-teal-50 dark:text-teal-400 dark:hover:text-teal-300 dark:hover:bg-teal-900/20"
                     >
                       <Edit className="h-3.5 w-3.5 mr-1" />
                       {appointment.notes ? "Edit" : "Add"}
@@ -469,7 +469,7 @@ export function AppointmentCard({
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Enter your clinical notes here..."
-                    className="bg-background border-teal-900/20 min-h-[100px]"
+                    className="bg-background border-teal-200 dark:border-teal-900/20 min-h-[100px]"
                   />
                   <div className="flex justify-end space-x-2">
                     <Button
@@ -481,7 +481,7 @@ export function AppointmentCard({
                         setNotes(appointment.notes || "");
                       }}
                       disabled={notesLoading}
-                      className="border-teal-900/30"
+                      className="border-teal-200 dark:border-teal-900/30"
                     >
                       Cancel
                     </Button>
@@ -503,9 +503,9 @@ export function AppointmentCard({
                   </div>
                 </div>
               ) : (
-                <div className="p-3 rounded-md bg-muted/20 border border-teal-900/20 min-h-[80px]">
+                <div className="p-3 rounded-md bg-muted/50 dark:bg-muted/20 border border-teal-200 dark:border-teal-900/20 min-h-[80px]">
                   {appointment.notes ? (
-                    <p className="text-white whitespace-pre-line">
+                    <p className="text-slate-900 dark:text-white whitespace-pre-line">
                       {appointment.notes}
                     </p>
                   ) : (
@@ -545,7 +545,7 @@ export function AppointmentCard({
                   variant="outline"
                   onClick={handleCancelAppointment}
                   disabled={cancelLoading}
-                  className="border-red-900/30 text-red-400 hover:bg-red-900/10 mt-3 sm:mt-0"
+                  className="border-red-200 text-red-600 hover:bg-red-50 dark:border-red-900/30 dark:text-red-400 dark:hover:bg-red-900/10 mt-3 sm:mt-0"
                 >
                   {cancelLoading ? (
                     <>

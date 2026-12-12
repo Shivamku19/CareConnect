@@ -8,10 +8,10 @@ import Image from "next/image";
 
 const DoctorCard = ({ doctor }) => {
   return (
-    <Card className="bg-background border-teal-900/20 hover:border-teal-700/40 transition-all">
+    <Card className="bg-background border-teal-200 hover:border-teal-400 dark:border-teal-900/20 dark:hover:border-teal-700/40 transition-all">
       <CardContent className="pt-4">
         <div className="flex items-start gap-4">
-          <div className="relative w-12 h-12 rounded-full bg-teal-900/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
+          <div className="relative w-12 h-12 rounded-full bg-teal-50 dark:bg-teal-900/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
             {doctor.imageUrl ? (
               <Image
                 src={doctor.imageUrl}
@@ -20,15 +20,15 @@ const DoctorCard = ({ doctor }) => {
                 className="object-cover"
               />
             ) : (
-              <User className="h-6 w-6 text-teal-400" />
+              <User className="h-6 w-6 text-teal-600 dark:text-teal-400" />
             )}
           </div>
 
           <div className="flex-1">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
-              <h3 className="font-medium text-white text-lg">{doctor.name}</h3>
+              <h3 className="font-medium text-slate-900 dark:text-white text-lg">{doctor.name}</h3>
 
-              <BadgeCheck className="h-5 w-5 text-teal-400 self-start sm:self-auto flex-shrink-0" />
+              <BadgeCheck className="h-5 w-5 text-teal-600 dark:text-teal-400 self-start sm:self-auto flex-shrink-0" />
             </div>
 
             <p className="text-sm text-muted-foreground mb-1">
