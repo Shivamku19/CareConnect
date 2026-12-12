@@ -103,14 +103,14 @@ const OnboardingPage = () => {
         {/* Patient Card */}
         <Card
           onClick={() => !loading && handlePatientSelection()}
-          className="border-teal-900/20 hover:border-teal-700/40 transition-all"
+          className="border-teal-200 hover:border-teal-400 dark:border-teal-900/20 dark:hover:border-teal-700/40 transition-all"
         >
           <CardContent className="pt-6 pb-6 flex flex-col items-center text-center">
-            <div className="p-4 bg-teal-900/20 rounded-full mb-4">
-              <User className="h-8 w-8 text-teal-400" />
+            <div className="p-4 bg-teal-50 dark:bg-teal-900/20 rounded-full mb-4">
+              <User className="h-8 w-8 text-teal-600 dark:text-teal-400" />
             </div>
 
-            <CardTitle className="text-xl font-semibold text-white mb-2">
+            <CardTitle className="text-xl font-semibold text-slate-900 dark:text-white mb-2">
               Join as a Patient
             </CardTitle>
 
@@ -139,14 +139,14 @@ const OnboardingPage = () => {
         {/* Doctor Card */}
         <Card
           onClick={() => !loading && setStep("doctor-form")}
-          className="border-teal-900/20 hover:border-teal-700/40 transition-all"
+          className="border-teal-200 hover:border-teal-400 dark:border-teal-900/20 dark:hover:border-teal-700/40 transition-all"
         >
           <CardContent className="pt-6 pb-6 flex flex-col items-center text-center">
-            <div className="p-4 bg-teal-900/20 rounded-full mb-4">
-              <Stethoscope className="h-8 w-8 text-teal-400" />
+            <div className="p-4 bg-teal-50 dark:bg-teal-900/20 rounded-full mb-4">
+              <Stethoscope className="h-8 w-8 text-teal-600 dark:text-teal-400" />
             </div>
 
-            <CardTitle className="text-xl font-semibold text-white mb-2">
+            <CardTitle className="text-xl font-semibold text-slate-900 dark:text-white mb-2">
               Join as a Doctor
             </CardTitle>
 
@@ -170,10 +170,10 @@ const OnboardingPage = () => {
 
   if (step === "doctor-form") {
     return (
-      <Card className="border-teal-900/20">
+      <Card className="border-teal-200 dark:border-teal-900/20">
         <CardContent className="pt-6">
           <div className="mb-6">
-            <CardTitle className="text-2xl font-bold text-white mb-2">
+            <CardTitle className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
               Complete Your Doctor Profile
             </CardTitle>
 
@@ -203,7 +203,7 @@ const OnboardingPage = () => {
                         return (
                           <SelectItem key={spec.name} value={spec.name}>
                             <div className="flex items-center gap-2">
-                              <span className="text-teal-400">{spec.icon}</span>
+                              <span className="text-teal-600 dark:text-teal-400">{spec.icon}</span>
                               {spec.name}
                             </div>
                           </SelectItem>

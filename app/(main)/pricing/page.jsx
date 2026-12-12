@@ -10,7 +10,7 @@ const PricingPage = () => {
       <div className="flex justify-start mb-2">
         <Link
           href="/"
-          className="flex items-center text-muted-foreground hover:text-white transition-colors"
+          className="flex items-center text-muted-foreground hover:text-slate-900 dark:hover:text-white transition-colors"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
           Back to Home
@@ -21,7 +21,7 @@ const PricingPage = () => {
       <div className="max-w-full mx-auto mb-12 text-center">
         <Badge
           variant="outline"
-          className="bg-teal-900/30 border-teal-700/30 px-4 py-1 text-teal-400 text-sm font-medium mb-4"
+          className="bg-teal-50 border-teal-200 text-teal-700 dark:bg-teal-900/30 dark:border-teal-700/30 dark:text-teal-400 px-4 py-1 text-sm font-medium mb-4"
         >
           Affordable Healthcare
         </Badge>

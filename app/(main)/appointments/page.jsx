@@ -26,11 +26,11 @@ const PatientAppointmentsPage = async () => {
         backLabel="Find Doctors"
       />
 
-      <Card className="border-teal-900/20">
+      <Card className="border-teal-200 dark:border-teal-900/20">
         <CardContent className="pt-4">
           {error ? (
             <div className="text-center py-8">
-              <p className="text-red-400">Error: {error}</p>
+              <p className="text-red-600 dark:text-red-400">Error: {error}</p>
             </div>
           ) : appointments.length > 0 ? (
             <div className="space-y-4">
@@ -45,7 +45,7 @@ const PatientAppointmentsPage = async () => {
           ) : (
             <div className="text-center py-8">
               <Calendar className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
-              <h3 className="text-xl font-medium text-white mb-2">
+              <h3 className="text-xl font-medium text-slate-900 dark:text-white mb-2">
                 No appointments scheduled
               </h3>
               <p className="text-muted-foreground">

@@ -23,13 +23,13 @@ const SpecialitiesPage = () => {
             key={specialty.name}
             href={`/doctors/${specialty.name}`}
           >
-            <Card className="hover:border-teal-700/40 transition-all cursor-pointer border-teal-900/20 h-full">
+            <Card className="hover:border-teal-400 dark:hover:border-teal-700/40 transition-all cursor-pointer border-teal-200 dark:border-teal-900/20 h-full">
               <CardContent className="p-6 flex flex-col items-center justify-center text-center h-full">
-                <div className="w-12 h-12 rounded-full bg-teal-900/20 flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-full bg-teal-50 dark:bg-teal-900/20 flex items-center justify-center mb-4 text-teal-600 dark:text-teal-400">
                   <div>{specialty.icon}</div>
                 </div>
 
-                <h3 className="font-medium text-white">
+                <h3 className="font-medium text-slate-900 dark:text-white">
                   {specialty.name}
                 </h3>
               </CardContent>

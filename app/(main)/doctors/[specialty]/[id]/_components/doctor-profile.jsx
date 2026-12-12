@@ -45,10 +45,10 @@ const handleBookingComplete=()=>{
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div className="md:col-span-1">
         <div className="md:sticky md:top-24">
-          <Card className="border-teal-900/20">
+          <Card className="border-teal-200 dark:border-teal-900/20">
             <CardContent className="pt-6">
               <div className="flex flex-col items-center text-center">
-                <div className="relative w-32 h-32 rounded-full overflow-hidden mb-4 bg-teal-900/20">
+                <div className="relative w-32 h-32 rounded-full overflow-hidden mb-4 bg-teal-50 dark:bg-teal-900/20">
                   {doctor.imageUrl ? (
                     <Image
                       src={doctor.imageUrl}
@@ -58,19 +58,19 @@ const handleBookingComplete=()=>{
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
-                      <User className="h-16 w-16 text-teal-400" />
+                      <User className="h-16 w-16 text-teal-600 dark:text-teal-400" />
                     </div>
                   )}
                 </div>
 
-                <h2 className="text-xl font-bold text-white mb-1">
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-1">
                   Dr. {doctor.name || "Doctor"}
                 </h2>
 
                 {doctor.specialty && (
                   <Badge
                     variant="outline"
-                    className="bg-teal-900/20 border-teal-900/30 text-teal-400 mb-4"
+                    className="bg-teal-50 border-teal-200 text-teal-700 dark:bg-teal-900/20 dark:border-teal-900/30 dark:text-teal-400 mb-4"
                   >
                     {doctor.specialty}
                   </Badge>
@@ -79,7 +79,7 @@ const handleBookingComplete=()=>{
                 {doctor.experience !== null &&
                   doctor.experience !== undefined && (
                     <div className="flex items-center justify-center mb-2">
-                      <Medal className="h-4 w-4 text-teal-400 mr-2" />
+                      <Medal className="h-4 w-4 text-teal-600 dark:text-teal-400 mr-2" />
                       <span className="text-muted-foreground">
                         {doctor.experience} years experience
                       </span>
@@ -111,7 +111,7 @@ const handleBookingComplete=()=>{
       <div className="md:col-span-2 space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle className="text-xl font-bold text-white">
+            <CardTitle className="text-xl font-bold text-slate-900 dark:text-white">
               About Dr. {doctor.name}
             </CardTitle>
 
@@ -121,8 +121,8 @@ const handleBookingComplete=()=>{
           <CardContent>
             <div className="space-y-4">
               <div className="flex items-center gap-2">
-                <FileText className="h-5 w-5 text-teal-400" />
-                <h3 className="text-white font-medium">Description</h3>
+                <FileText className="h-5 w-5 text-teal-600 dark:text-teal-400" />
+                <h3 className="text-slate-900 dark:text-white font-medium">Description</h3>
               </div>
 
               <p className="text-muted-foreground whitespace-pre-line">
@@ -130,17 +130,17 @@ const handleBookingComplete=()=>{
               </p>
             </div>
 
-            <Separator className="my-6 bg-teal-900/20" />
+            <Separator className="my-6 bg-teal-200 dark:bg-teal-900/20" />
 
             <div className="space-y-4">
               <div className="flex items-center gap-2">
-                <Clock className="h-5 w-5 text-teal-400" />
-                <h3 className="text-white font-medium">Availability</h3>
+                <Clock className="h-5 w-5 text-teal-600 dark:text-teal-400" />
+                <h3 className="text-slate-900 dark:text-white font-medium">Availability</h3>
               </div>
 
               {totalSlots > 0 ? (
                 <div className="flex items-center">
-                  <Calendar className="h-5 w-5 text-teal-400 mr-2" />
+                  <Calendar className="h-5 w-5 text-teal-600 dark:text-teal-400 mr-2" />
 
                   <p className="text-muted-foreground">
                     {totalSlots} time slots available for booking over the next 4
@@ -148,7 +148,7 @@ const handleBookingComplete=()=>{
                   </p>
                 </div>
               ) : (
-                <div className="rounded-lg border border-teal-900/20 bg-teal-900/10 p-4 flex gap-3 text-muted-foreground items-start">
+                <div className="rounded-lg border border-teal-200 bg-teal-50/70 dark:border-teal-900/20 dark:bg-teal-900/10 p-4 flex gap-3 text-muted-foreground items-start">
                   <Info className="h-4 w-4 mt-0.5" />
                   <p className="text-sm">
                     No available slots for the next 4 days. Please check back later.
@@ -161,9 +161,9 @@ const handleBookingComplete=()=>{
 
         {showBooking && (
           <div id="booking-section">
-            <Card className="border-teal-900/20">
+            <Card className="border-teal-200 dark:border-teal-900/20">
               <CardHeader>
-                <CardTitle className="text-xl font-bold text-white">
+                <CardTitle className="text-xl font-bold text-slate-900 dark:text-white">
                   Book an Appointment
                 </CardTitle>
 
@@ -195,7 +195,7 @@ const handleBookingComplete=()=>{
                   <div className="text-center py-6">
                     <Calendar className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
 
-                    <h3 className="text-xl font-medium text-white mb-2">
+                    <h3 className="text-xl font-medium text-slate-900 dark:text-white mb-2">
                       No available slots
                     </h3>
 

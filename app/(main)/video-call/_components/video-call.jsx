@@ -212,7 +212,7 @@ const VideoCall = ({ sessionId, token, returnPath = "/appointments" }) => {
   if (!sessionId || !token || !appId) {
     return (
       <div className="container mx-auto px-4 py-12 text-center">
-        <h1 className="text-3xl font-bold text-white mb-4">
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">
           Invalid Video Call
         </h1>
 
@@ -244,7 +244,7 @@ const VideoCall = ({ sessionId, token, returnPath = "/appointments" }) => {
 
       <div className="container mx-auto px-4 py-8">
         <div className="text-center mb-6">
-          <h1 className="text-3xl font-bold text-white mb-2">
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">
             Video Consultation
           </h1>
 
@@ -259,8 +259,8 @@ const VideoCall = ({ sessionId, token, returnPath = "/appointments" }) => {
 
         {isLoading && !scriptLoaded && (
           <div className="flex flex-col items-center justify-center py-8">
-            <Loader2 className="h-12 w-12 text-teal-400 animate-spin mb-4" />
-            <p className="text-white text-lg">
+            <Loader2 className="h-12 w-12 text-teal-600 dark:text-teal-400 animate-spin mb-4" />
+            <p className="text-slate-900 dark:text-white text-lg">
               Loading video call components...
             </p>
           </div>
@@ -269,8 +269,8 @@ const VideoCall = ({ sessionId, token, returnPath = "/appointments" }) => {
         <div className={isLoading && !scriptLoaded ? "hidden" : "space-y-6"}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Local Video */}
-            <div className="border border-teal-900/20 rounded-lg overflow-hidden">
-              <div className="bg-teal-900/10 px-3 py-2 text-teal-400 text-sm font-medium">
+            <div className="border border-teal-200 dark:border-teal-900/20 rounded-lg overflow-hidden">
+              <div className="bg-teal-50 dark:bg-teal-900/10 px-3 py-2 text-teal-700 dark:text-teal-400 text-sm font-medium">
                 You
               </div>
 
@@ -283,8 +283,8 @@ const VideoCall = ({ sessionId, token, returnPath = "/appointments" }) => {
                 />
                 {!isPublisherReady && (
                   <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                    <div className="bg-muted/20 rounded-full p-8">
-                      <User className="h-12 w-12 text-teal-400" />
+                    <div className="bg-muted/40 dark:bg-muted/20 rounded-full p-8">
+                      <User className="h-12 w-12 text-teal-600 dark:text-teal-400" />
                     </div>
                   </div>
                 )}
@@ -292,8 +292,8 @@ const VideoCall = ({ sessionId, token, returnPath = "/appointments" }) => {
             </div>
 
             {/* Remote Video */}
-            <div className="border border-teal-900/20 rounded-lg overflow-hidden">
-              <div className="bg-teal-900/10 px-3 py-2 text-teal-400 text-sm font-medium">
+            <div className="border border-teal-200 dark:border-teal-900/20 rounded-lg overflow-hidden">
+              <div className="bg-teal-50 dark:bg-teal-900/10 px-3 py-2 text-teal-700 dark:text-teal-400 text-sm font-medium">
                 Other Participant
               </div>
 
@@ -306,8 +306,8 @@ const VideoCall = ({ sessionId, token, returnPath = "/appointments" }) => {
                 />
                 {!hasRemoteStream && (
                   <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2">
-                    <div className="bg-muted/20 rounded-full p-8">
-                      <User className="h-12 w-12 text-teal-400" />
+                    <div className="bg-muted/40 dark:bg-muted/20 rounded-full p-8">
+                      <User className="h-12 w-12 text-teal-600 dark:text-teal-400" />
                     </div>
                     <p className="text-sm text-muted-foreground">
                       {isConnected
@@ -328,8 +328,8 @@ const VideoCall = ({ sessionId, token, returnPath = "/appointments" }) => {
               onClick={toggleVideo}
               className={`rounded-full p-4 h-14 w-14 ${
                 isVideoEnabled
-                  ? "border-teal-900/30"
-                  : "bg-red-900/20 border-red-900/30 text-red-400"
+                  ? "border-teal-200 dark:border-teal-900/30"
+                  : "bg-red-50 border-red-200 text-red-600 dark:bg-red-900/20 dark:border-red-900/30 dark:text-red-400"
               }`}
               disabled={!isPublisherReady}
             >
@@ -342,8 +342,8 @@ const VideoCall = ({ sessionId, token, returnPath = "/appointments" }) => {
               onClick={toggleAudio}
               className={`rounded-full p-4 h-14 w-14 ${
                 isAudioEnabled
-                  ? "border-teal-900/30"
-                  : "bg-red-900/20 border-red-900/30 text-red-400"
+                  ? "border-teal-200 dark:border-teal-900/30"
+                  : "bg-red-50 border-red-200 text-red-600 dark:bg-red-900/20 dark:border-red-900/30 dark:text-red-400"
               }`}
               disabled={!isPublisherReady}
             >

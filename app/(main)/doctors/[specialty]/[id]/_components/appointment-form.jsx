@@ -34,27 +34,27 @@ const AppointmentForm = ({ doctorId, slot, onBack, onComplete }) => {
 
   return (
     <form className="space-y-6" onSubmit={handleSubmit}>
-      <div className="bg-muted/20 p-4 rounded-lg border border-teal-900/20 space-y-3">
+      <div className="bg-muted/40 dark:bg-muted/20 p-4 rounded-lg border border-teal-200 dark:border-teal-900/20 space-y-3">
         <div className="flex items-center">
-          <Calendar className="h-5 w-5 text-teal-400 mr-2" />
+          <Calendar className="h-5 w-5 text-teal-600 dark:text-teal-400 mr-2" />
 
-          <span className="text-white font-medium">
+          <span className="text-slate-900 dark:text-white font-medium">
             {format(new Date(slot.startTime), "EEEE, MMMM d, yyyy")}
           </span>
         </div>
 
         <div className="flex items-center">
-          <Clock className="h-5 w-5 text-teal-400 mr-2" />
+          <Clock className="h-5 w-5 text-teal-600 dark:text-teal-400 mr-2" />
 
-          <span className="text-white">{slot.formatted}</span>
+          <span className="text-slate-900 dark:text-white">{slot.formatted}</span>
         </div>
 
         <div className="flex items-center">
-          <CreditCard className="h-5 w-5 text-teal-400 mr-2" />
+          <CreditCard className="h-5 w-5 text-teal-600 dark:text-teal-400 mr-2" />
 
           <span className="text-muted-foreground">
             Cost:
-            <span className="text-white font-medium"> 2 credits</span>
+            <span className="text-slate-900 dark:text-white font-medium"> 2 credits</span>
           </span>
         </div>
       </div>
@@ -69,7 +69,7 @@ const AppointmentForm = ({ doctorId, slot, onBack, onComplete }) => {
           placeholder="Please provide any details about your medical concern or what you'd like to discuss in the appointment..."
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          className="bg-background border-teal-900/20 h-32"
+          className="bg-background border-teal-200 dark:border-teal-900/20 h-32"
         />
 
         <p className="text-sm text-muted-foreground">
@@ -84,7 +84,7 @@ const AppointmentForm = ({ doctorId, slot, onBack, onComplete }) => {
           variant="outline"
           onClick={onBack}
           disabled={loading}
-          className="border-teal-900/30"
+          className="border-teal-200 dark:border-teal-900/30"
         >
           <ArrowLeft className="mr-2 h-4 w-4" />
           Change Time Slot
