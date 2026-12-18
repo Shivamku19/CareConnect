@@ -1,6 +1,12 @@
 # CareConnect
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-mycareconnect.vercel.app-000000?style=for-the-badge&logo=vercel)](https://mycareconnect.vercel.app)
+[![CI](https://github.com/Shivamku19/CareConnect/actions/workflows/ci.yml/badge.svg)](https://github.com/Shivamku19/CareConnect/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](./LICENSE)
+
 CareConnect is a modern healthcare platform built to bridge the gap between patients and medical professionals. It enables patients to easily book appointments, consult with doctors, and manage their health journey. For doctors, it provides tools to manage their availability, handle appointments, and track earnings.
+
+🔗 **Live App:** [https://mycareconnect.vercel.app](https://mycareconnect.vercel.app)
 
 ## 🚀 Features
 
@@ -135,7 +141,7 @@ Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/your-username/CareConnect.git
+   git clone https://github.com/Shivamku19/CareConnect.git
    cd CareConnect
    ```
 
@@ -163,5 +169,14 @@ Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
    ```
    Open [http://localhost:3000](http://localhost:3000) with your browser to see the application in action.
 
+## 🧪 Running Tests
+
+```bash
+npm test
+```
+
 ## 🤝 Contributing
 Contributions, issues, and feature requests are welcome! Feel free to check the issues page if you want to contribute.
+
+## 📄 License
+This project is licensed under the [MIT License](./LICENSE).

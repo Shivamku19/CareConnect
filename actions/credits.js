@@ -4,16 +4,10 @@ import { auth } from "@clerk/nextjs/server";
 import { format } from "date-fns";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/prisma";
-
-// Define credit allocations per plan
-const PLAN_CREDITS = {
-  free_user: 0, // Basic plan: 2 credits
-  standard: 10, // Standard plan: 10 credits per month
-  premium: 24, // Premium plan: 24 credits per month
-};
-
-// Each appointment costs 2 credits
-const APPOINTMENT_CREDIT_COST = 2;
+import {
+  APPOINTMENT_CREDIT_COST,
+  resolvePlanAllocation,
+} from "@/lib/credit-plans";
 
 export async function checkAndAllocateCredits(user) {
   try {
@@ -32,23 +26,17 @@ export async function checkAndAllocateCredits(user) {
     const hasStandard = has({ plan: "standard" });
     const hasPremium = has({ plan: "premium" });
 
-    let currentPlan = null;
-    let creditsToAllocate = 0;
+    const allocation = resolvePlanAllocation({
+      hasBasic,
+      hasStandard,
+      hasPremium,
+    });
 
-    if (hasPremium) {
-      currentPlan = "premium";
-      creditsToAllocate = PLAN_CREDITS.premium;
-    } else if (hasStandard) {
-      currentPlan = "standard";
-      creditsToAllocate = PLAN_CREDITS.standard;
-    } else if (hasBasic) {
-      currentPlan = "free_user";
-      creditsToAllocate = PLAN_CREDITS.free_user;
-    }
-
-    if (!currentPlan) {
+    if (!allocation) {
       return user;
     }
+
+    const { currentPlan, creditsToAllocate } = allocation;
 
     const currentMonth = format(new Date(), "yyyy-MM");
 
